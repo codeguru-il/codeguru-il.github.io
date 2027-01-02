@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://codeguru.co.il/sitemap.xml
