@@ -10,8 +10,11 @@
 <meta property="og:title" content="קודגורו · תחרויות התכנות של ישראל">
 <meta property="og:description" content="כותבים אסמבלי 8086. מפילים שורדים אחרים. לומדים מאפס עם הקורס הרשמי.">
 <meta property="og:image" content="https://codeguru.co.il/assets/promo-poster.jpg">
-<link rel="icon" href="assets/favicon-256.png" type="image/png">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-256.png" sizes="256x256" type="image/png">
 <link rel="apple-touch-icon" href="assets/favicon-256.png">
+<link rel="preload" as="image" href="assets/logo-xtreme.webp" type="image/webp">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/heebo-5.woff2" crossorigin>
 <link rel="stylesheet" href="assets/brand.css">
 <link rel="preload" href="assets/fonts/heebo-0.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -104,7 +107,7 @@
     <div class="wrap hero__in">
       <div class="hero__copy">
         <p class="eyebrow" data-reveal>codeguru.co.il · competitions since 2000</p>
-        <img class="hero__logo" src="assets/logo-xtreme.png" alt="CodeGuru Xtreme" width="92" height="91" data-reveal>
+        <picture><source srcset="assets/logo-xtreme.webp" type="image/webp"><img class="hero__logo" src="assets/logo-xtreme.png" alt="CodeGuru Xtreme" width="92" height="91" fetchpriority="high"></picture>
         <h1 class="h1 hero__title" data-reveal style="--d:60ms">
           שורדים דיגיטליים
           <span class="l2">בזירה של <span style="font-family:var(--mono);letter-spacing:-.03em">64KB</span></span>
@@ -372,7 +375,7 @@ start:
       <div class="grid grid--2" style="margin-top:34px">
         <article class="comp comp--xtreme" data-reveal>
           <div class="comp__glow" aria-hidden="true"></div>
-          <img class="comp__logo" src="assets/logo-xtreme.png" alt="CodeGuru Xtreme" width="86" height="85">
+          <picture><source srcset="assets/logo-xtreme.webp" type="image/webp"><img class="comp__logo" src="assets/logo-xtreme.png" alt="CodeGuru Xtreme" width="86" height="85" loading="lazy"></picture>
           <div class="comp__tag">xtreme · teams · asm 8086</div>
           <h3 class="h3">קודגורו אקסטרים</h3>
           <p class="small">תחרות צוותים. כותבים שורד, מגיעים ליום אחד של קרבות, ורואים מי שורד את הזירה. לב התחרות הוא עבודת צוות אמיתית: שני שורדים לאותה קבוצה, זיכרון משותף, ואסטרטגיה שנבנית תוך כדי.</p>
@@ -389,7 +392,7 @@ start:
 
         <article class="comp comp--classic" data-reveal style="--d:100ms">
           <div class="comp__glow" aria-hidden="true"></div>
-          <img class="comp__logo" src="assets/logo-classix.png" alt="CodeGuru" width="86" height="76">
+          <picture><source srcset="assets/logo-classix.webp" type="image/webp"><img class="comp__logo" src="assets/logo-classix.png" alt="CodeGuru" width="86" height="76">
           <div class="comp__tag">classic · individual · quiz</div>
           <h3 class="h3">קודגורו</h3>
           <p class="small">התחרות המקורית, לנוער עד גיל 18. שני שלבים של שאלונים: חשיבה מתמטית, פתרון בעיות, מקוריות, וידע במדעי המחשב. לזוכים מובטחות הצעות עבודה מחברות ההייטק שתומכות בתחרות.</p>
@@ -577,7 +580,7 @@ start:
     </div>
     <div class="foot__bottom">
       <span>© <span data-year>2026</span> קודגורו · codeguru.co.il</span>
-      <span class="mono">built for the arena · <a href="en/" lang="en">english</a></span>
+      <span class="mono">built for the arena · <a href="en/" lang="en">english</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLScjL5oD0S3gZ5sxcR80qk2OdMfUSMHyoT2UTS_bi-yzkU7pUA/viewform" target="_blank" rel="noopener">להתנדב לעזרה בתחרות</a></span>
     </div>
   </div>
 </footer>

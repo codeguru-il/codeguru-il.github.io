@@ -6,7 +6,9 @@
 <title>מסלול הלימוד · קודגורו אקסטרים</title>
 <meta name="description" content="מסלול לימוד מלא לקודגורו אקסטרים: אסמבלי 8086 מאפס, חוקי הזירה, פצצות, הגנה, עבודת צוות וזומבים. שיעורים קצרים עם תרגילים.">
 <meta name="theme-color" content="#06060a">
-<link rel="icon" href="../assets/favicon-256.png" type="image/png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/favicon-256.png" sizes="256x256" type="image/png">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/heebo-5.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/brand.css">
 <link rel="stylesheet" href="learn.css">
 </head>
@@ -139,15 +141,22 @@
   </div>
 </footer>
 
-<script src="course-1.js"></script>
-<script src="course-2.js"></script>
-<script src="course-3.js"></script>
-<script src="learn.js"></script>
+<script src="course-1.js" defer></script>
+<script src="course-2.js" defer></script>
+<script src="course-3.js" defer></script>
+<script src="learn.js" defer></script>
 <script src="../assets/site.js" defer></script>
 <script type="module">
+  // The scene pulls in ~650KB of three.js: keep it off the critical path and
+  // start it only once the panel is on screen and the page is idle.
   const c = document.getElementById("learn-arena");
   if (c && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    import("../assets/arena3d.js").then(({ initArena3D }) => initArena3D(c)).catch(() => {});
+    const start = () => import("../assets/arena3d.js").then(({ initArena3D }) => initArena3D(c)).catch(() => {});
+    const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 800));
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); idle(); } }, { rootMargin: "200px" });
+      io.observe(c);
+    } else { window.addEventListener("load", idle); }
   }
 </script>
 </body>
