@@ -214,6 +214,30 @@
       return;
     }
 
+    if (s.t === "video") {
+      var v = document.createElement("div");
+      v.className = "step-h";
+      v.innerHTML = '<p class="step-h__kind">קטע מההדרכה</p><h1>' + (s.h || "מההדרכה של צוות התחרות") + "</h1>" +
+        (s.p ? s.p.map(function (t) { return '<p class="step-p">' + t + "</p>"; }).join("") : "");
+      var box = document.createElement("div");
+      box.style.cssText = "margin-top:18px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000";
+      box.innerHTML = '<video controls preload="none" playsinline poster="' + s.poster + '" style="width:100%;display:block">' +
+        '<source src="' + s.src + '" type="video/mp4"></video>';
+      v.appendChild(box);
+      if (s.cap) {
+        var cap = document.createElement("p");
+        cap.className = "small mono";
+        cap.style.marginTop = "10px";
+        cap.textContent = s.cap;
+        v.appendChild(cap);
+      }
+      stage.appendChild(v);
+      stepDone = true;
+      primaryAction = function () { go(1); };
+      if (nextBtn) { nextBtn.disabled = false; nextBtn.textContent = "המשך"; }
+      return;
+    }
+
     if (s.t === "fill") {
       var f = document.createElement("div");
       f.className = "step-h";
