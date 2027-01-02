@@ -88,8 +88,8 @@ export function initArena3D(canvas, opts = {}) {
   scene.fog = new THREE.Fog(0x05050a, 520, 1600);
 
   const camera = new THREE.PerspectiveCamera(58, 16 / 9, 1, 3000);
-  camera.position.set(0, 46, 300);
-  camera.lookAt(0, 6, -520);
+  camera.position.set(0, 74, 300);
+  camera.lookAt(0, 0, -430);
 
   // floor
   const tex = hexRowsTexture();
@@ -150,9 +150,9 @@ export function initArena3D(canvas, opts = {}) {
 
     const near = Math.random() < 0.45;
     const pos = new THREE.Vector3(
-      (Math.random() - 0.5) * (near ? 420 : 700),
+      (Math.random() - 0.5) * (near ? 520 : 900),
       0,
-      near ? (Math.random() * 260 - 120) : (-Math.random() * 520 - 220)
+      near ? (-Math.random() * 220 - 40) : (-Math.random() * 520 - 260)
     );
     const dir = Math.random() * Math.PI * 2;
     return { name, color, group, ring, label, pos, dir, speed: 26 + Math.random() * 40, trail: [], colorHex: COLORS[i] };
@@ -213,13 +213,17 @@ export function initArena3D(canvas, opts = {}) {
       }
       s.line.geometry.attributes.position.needsUpdate = true;
       s.label.position.set(26, 34 + Math.sin(t * 2 + i) * 3, 0);
+      const dist = camera.position.distanceTo(s.group.position);
+      const sc = Math.max(0.55, Math.min(1.5, dist / 320));
+      s.label.scale.set(190 * sc, 48 * sc, 1);
+      s.label.material.opacity = dist < 150 ? 0.12 : Math.min(1, 0.35 + dist / 420);
     });
 
     // slow camera drift: low over the floor, looking down the arena
     camera.position.x = Math.sin(t * 0.08) * 60;
-    camera.position.y = 45 + Math.sin(t * 0.17) * 5;
+    camera.position.y = 74 + Math.sin(t * 0.17) * 6;
     camera.position.z = 300 - Math.sin(t * 0.05) * 26;
-    camera.lookAt(Math.sin(t * 0.06) * 45, 6, -520);
+    camera.lookAt(Math.sin(t * 0.06) * 45, 0, -430);
 
     // texture creep: the memory keeps scrolling
     tex.offset.y = (t * 0.006) % 1;

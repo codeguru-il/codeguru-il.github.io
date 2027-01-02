@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeGuru · Israel's programming competitions</title>
+<meta name="description" content="CodeGuru Xtreme is a team competition where students write 8086 assembly survivors and fight for the last spot in a 64KB arena. Learn it here for free.">
+<meta name="theme-color" content="#06060a">
+<link rel="alternate" hreflang="he" href="https://codeguru.co.il/">
+<link rel="alternate" hreflang="en" href="https://codeguru.co.il/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CodeGuru · Israel's programming competitions">
+<meta property="og:description" content="Write 8086 assembly. Bomb the other survivors. Learn from zero with the official course.">
+<meta property="og:image" content="https://codeguru.co.il/assets/promo-poster.jpg">
+<link rel="icon" href="../assets/favicon-256.png" type="image/png">
+<link rel="stylesheet" href="../assets/brand.css">
+<style>
+  .hero__title { font-size: clamp(2.4rem, 5.6vw, 4.6rem); }
+  .arena3d-frame { position: relative; aspect-ratio: 16 / 11; }
+  .arena3d-frame canvas { width: 100%; height: 100%; display: block; }
+  .arena3d-frame::after { content:""; position:absolute; inset:0; pointer-events:none; background: radial-gradient(120% 90% at 50% 40%, transparent 45%, rgba(3,3,6,.85) 100%); }
+  .arena3d-legend { position: absolute; right: 10px; top: 10px; display: grid; gap: 2px; font-family: var(--mono); font-size: 10.5px; text-align: right; opacity: .9; }
+  .rules { display: grid; }
+  .rule-row { display: grid; grid-template-columns: 74px minmax(0,1fr) 88px; gap: clamp(14px,3vw,32px); align-items: start; padding-block: clamp(20px,3vw,32px); border-top: 1px solid var(--line); }
+  .rule-row:last-child { border-bottom: 1px solid var(--line); }
+  .rule-row__n { font-family: var(--mono); font-size: 12px; color: var(--red); letter-spacing: .12em; padding-top: 6px; }
+  .rule-row h3 { font-size: clamp(1.3rem, 2.4vw, 1.85rem); font-weight: 800; letter-spacing: -.01em; }
+  .rule-row p { margin-top: 8px; font-size: 15.5px; color: var(--dim); max-width: 62ch; line-height: 1.7; }
+  .rule-row__k { font-family: var(--mono); font-size: clamp(1rem,1.6vw,1.3rem); text-align: end; opacity: .5; }
+  @media (max-width: 700px) { .rule-row { grid-template-columns: 44px minmax(0,1fr); } .rule-row__k { display: none; } }
+  .units { display: flex; flex-wrap: wrap; gap: 8px; }
+  .unit-chip { font-family: var(--mono); font-size: 12px; border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 12px; color: var(--ink-2); }
+  .unit-chip b { color: var(--green); font-weight: 400; }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="../" aria-label="CodeGuru home">
+      <img src="../assets/logo-codeguru.png" alt="" width="34" height="53">
+      <span class="brand__txt"><b>CodeGuru</b><span>codeguru</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Main navigation">
+      <a href="#what">The game</a>
+      <a href="#how">Get started</a>
+      <a href="#comps">Competitions</a>
+      <a href="../learn/">Learn</a>
+      <a href="#sponsors">Supporters</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--sm" href="https://cgx.codeguru.co.il/en-gb/">Submissions site <span class="btn__arrow">→</span></a>
+      <a class="btn btn--ghost btn--sm" href="../" hreflang="he" lang="he">עברית</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <div>
+        <p class="eyebrow" data-reveal>codeguru.co.il · competitions since 2000</p>
+        <img class="hero__logo" src="../assets/logo-xtreme.png" alt="CodeGuru Xtreme" width="92" height="91" data-reveal>
+        <h1 class="h1 hero__title" data-reveal style="--d:60ms">
+          Digital survivors
+          <span class="l2">in a 64KB arena</span>
+        </h1>
+        <p class="lead hero__sub" data-reveal style="--d:120ms">
+          Write a short 8086 assembly program, load it into shared memory next to everyone else's,
+          and wait to see who is left standing. That is the whole game. We teach everything you need
+          to win it, for free.
+        </p>
+        <div class="hero__cta" data-reveal style="--d:180ms">
+          <a class="btn" href="../learn/">Start learning <span class="btn__arrow">→</span></a>
+          <a class="btn btn--ghost" href="https://codeguru.co.il/Xtreme/tech.htm">Official guide</a>
+        </div>
+        <div class="hero__meta" data-reveal style="--d:240ms">
+          <span><i>◆</i> 20 Xtreme seasons</span>
+          <span><i>◆</i> 173 teams last season</span>
+          <span><i>◆</i> no prior experience needed</span>
+        </div>
+      </div>
+      <div class="hero__side" data-reveal style="--d:200ms">
+        <div class="panel arena-panel" data-tilt="4">
+          <div class="panel__bar">
+            <span class="dot dot--r"></span><span class="dot dot--g"></span><span class="dot dot--b"></span>
+            <span class="spacer">arena · 3d session view</span>
+          </div>
+          <div class="arena3d-frame">
+            <canvas id="arena3d" aria-label="A 3D view of the CodeGuru arena"></canvas>
+            <div class="arena3d-legend">
+              <span style="color:#ff2b3d">VIPER</span>
+              <span style="color:#ffa02b">CARPET</span>
+              <span style="color:#3dff9e">STRIDER</span>
+              <span style="color:#39d7ff">ZOMBIE</span>
+              <span style="color:#b07bff">SNIPER</span>
+              <span style="color:#ff6070">NECRO</span>
+            </div>
+          </div>
+          <div class="panel__bar" style="border-top:1px solid var(--line);border-bottom:0;font-size:10.5px;color:var(--mute)">session started · 6 survivors · 64KB arena</div>
+        </div>
+        <div class="panel">
+          <div class="panel__bar"><span class="dot dot--g"></span><span class="spacer">survivor.asm</span></div>
+          <pre class="asm asm--hero">B8 CC CC      mov  ax, 0xCCCC   ; int 3, kills on touch
+89 C7         mov  di, ax
+F3 AB         rep  stosw        ; 2 bytes per cycle
+E2 FC         loop $
+EB FE         jmp  $</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="stats" data-reveal>
+        <div class="stat"><div class="stat__n"><span data-count="26">26</span></div><div class="stat__l">years of CodeGuru</div></div>
+        <div class="stat"><div class="stat__n"><span data-count="20">20</span></div><div class="stat__l">Xtreme seasons</div></div>
+        <div class="stat"><div class="stat__n"><span data-count="65536">65,536</span></div><div class="stat__l">bytes in the arena</div></div>
+        <div class="stat"><div class="stat__n"><span data-count="512">512</span></div><div class="stat__l">bytes per survivor</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="what">
+    <div class="wrap">
+      <div class="sect-head" data-reveal>
+        <p class="eyebrow">how the game works</p>
+        <h2 class="h2">One game, three rules</h2>
+        <p class="lead">
+          CodeGuru Xtreme is a variation on Core War, the game described in a 1984 academic paper.
+          The idea has not changed: every program shares one memory, and the only way to hurt another
+          program is to damage its code.
+        </p>
+      </div>
+      <div class="rules" style="margin-top:30px">
+        <article class="rule-row" data-reveal>
+          <span class="rule-row__n">01</span>
+          <div>
+            <h3>The arena</h3>
+            <p>64 kilobytes of contiguous memory, drawn as a 256 by 256 screen. Every survivor is loaded to a random address, at least 1024 bytes away from every other one. The whole arena is pre-filled with an illegal instruction, so a survivor that gets overwritten dies.</p>
+          </div>
+          <span class="rule-row__k">64KB</span>
+        </article>
+        <article class="rule-row" data-reveal>
+          <span class="rule-row__n">02</span>
+          <div>
+            <h3>The survivor</h3>
+            <p>An 8086 assembly program in a COM file of up to 512 bytes. No files, no operating system, no input. There are registers, a private 2048-byte stack, and code that keeps running.</p>
+          </div>
+          <span class="rule-row__k">512B</span>
+        </article>
+        <article class="rule-row" data-reveal>
+          <span class="rule-row__n">03</span>
+          <div>
+            <h3>The cycle</h3>
+            <p>The engine runs one instruction from each survivor in turn, in a random order fixed at the start of the round. A survivor that runs an illegal or unsupported instruction, touches memory outside its allowed segments, or gets overwritten is out. The round ends when one is left, or after 200,000 cycles.</p>
+          </div>
+          <span class="rule-row__k">200K</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="sect-head" data-reveal>
+        <p class="eyebrow">four steps</p>
+        <h2 class="h2">From zero to a survivor that runs</h2>
+      </div>
+      <div class="steps" style="margin-top:28px">
+        <div class="step" data-reveal>
+          <div class="step__n">STEP 01</div>
+          <div class="step__b">
+            <h3>Install the engine</h3>
+            <p>Install Java, download the latest engine release, extract it and run <span class="mono">cgx.bat</span>. The folder holds three directories: <span class="mono">bin</span>, <span class="mono">survivors</span> and <span class="mono">zombies</span>. You can watch a match between the sample survivors right away.</p>
+            <div class="tags" style="margin-top:10px"><span class="tag">Java</span><span class="tag">Windows / Linux</span><span class="tag tag--green">15 minutes</span></div>
+          </div>
+        </div>
+        <div class="step" data-reveal>
+          <div class="step__n">STEP 02</div>
+          <div class="step__b">
+            <h3>Write your first survivor</h3>
+            <p>A survivor is a tiny COM file. This skeleton is already a legal survivor that runs in the arena:</p>
+            <pre class="code step__code"><span class="cm">; survivor.asm — TASM syntax</span>
+        <span class="op">IDEAL</span>
+        <span class="op">model</span> tiny
+        <span class="op">CODESEG</span>
+        <span class="op">org</span>    <span class="nm">100h</span>
+start:
+        <span class="op">mov</span>    ax, <span class="nm">0CCCh</span>      <span class="cm">; bomb opcode: int 3</span>
+        <span class="op">mov</span>    di, ax
+        <span class="op">rep</span>    stosw          <span class="cm">; write 2 bytes per cycle</span>
+        <span class="op">loop</span>   $
+        <span class="op">END</span>    start</pre>
+          </div>
+        </div>
+        <div class="step" data-reveal>
+          <div class="step__n">STEP 03</div>
+          <div class="step__b">
+            <h3>Compile and load it</h3>
+            <p>Run <span class="mono">tasm survivor.asm</span> then <span class="mono">tlink /t survivor</span> to get a <span class="mono">.com</span> file. Copy it into the <span class="mono">survivors</span> folder and start the engine. The file name becomes the survivor name.</p>
+            <div class="note" style="margin-top:10px"><b>Common mistake:</b> compiling to an EXE. The header makes the survivor crash immediately.</div>
+          </div>
+        </div>
+        <div class="step" data-reveal>
+          <div class="step__n">STEP 04</div>
+          <div class="step__b">
+            <h3>Register and submit</h3>
+            <p>Register on the submissions site, open a team and upload your code: both the source and the compiled binary. On competition day every team's code is revealed, and you get about three hours to improve your survivor against what you learned.</p>
+            <div class="hero__cta" style="margin-top:6px">
+              <a class="btn btn--ghost btn--sm" href="https://cgx.codeguru.co.il/en-gb/">Submissions site</a>
+              <a class="btn btn--ghost btn--sm" href="../learn/">Learning path</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="learn">
+    <div class="wrap">
+      <div class="sect-head" data-reveal>
+        <p class="eyebrow">learning path</p>
+        <h2 class="h2">A complete path, from the first bit to the arena</h2>
+        <p class="lead">
+          Built from the official material: the Gevahim guide, the training slides, the season videos and
+          the source of past survivors. Short units, questions along the way, and a writing exercise in every lesson.
+        </p>
+      </div>
+      <div class="units" style="margin-top:24px" data-reveal>
+        <span class="unit-chip"><b>00</b> the arena</span>
+        <span class="unit-chip"><b>01</b> 8086 assembly</span>
+        <span class="unit-chip"><b>02</b> arena rules</span>
+        <span class="unit-chip"><b>03</b> first survivor</span>
+        <span class="unit-chip"><b>04</b> bombers</span>
+        <span class="unit-chip"><b>05</b> smart bombs</span>
+        <span class="unit-chip"><b>06</b> code defence</span>
+        <span class="unit-chip"><b>07</b> teamwork</span>
+        <span class="unit-chip"><b>08</b> speed</span>
+        <span class="unit-chip"><b>09</b> zombies</span>
+        <span class="unit-chip"><b>10</b> competition day</span>
+      </div>
+      <div class="hero__cta" style="margin-top:26px" data-reveal>
+        <a class="btn btn--green" href="../learn/">Open the path <span class="btn__arrow">→</span></a>
+        <a class="btn btn--ghost" href="https://codeguru.co.il/Xtreme/tech.htm">Read the official guide</a>
+      </div>
+      <p class="small" style="margin-top:14px">The lessons themselves are in Hebrew, the language the competition is taught in.</p>
+    </div>
+  </section>
+
+  <section class="section" id="comps">
+    <div class="wrap">
+      <div class="sect-head" data-reveal>
+        <p class="eyebrow">two competitions</p>
+        <h2 class="h2">Two competitions, two kinds of mind</h2>
+      </div>
+      <div class="grid grid--2" style="margin-top:30px">
+        <article class="comp comp--xtreme" data-reveal>
+          <div class="comp__glow" aria-hidden="true"></div>
+          <img class="comp__logo" src="../assets/logo-xtreme.png" alt="CodeGuru Xtreme" width="86" height="85">
+          <div class="comp__tag">xtreme · teams · asm 8086</div>
+          <h3 class="h3">CodeGuru Xtreme</h3>
+          <p class="small">A team competition. Write a survivor, show up for one day of fights, and find out who survives the arena. The heart of it is real teamwork: two survivors per team, a shared block of memory, and a strategy built as you go.</p>
+          <ul>
+            <li>Teams of up to 5 students</li>
+            <li>A remote qualifying stage, then one competition day</li>
+            <li>Junior and senior categories</li>
+          </ul>
+        </article>
+        <article class="comp comp--classic" data-reveal style="--d:100ms">
+          <div class="comp__glow" aria-hidden="true"></div>
+          <img class="comp__logo" src="../assets/logo-classix.png" alt="CodeGuru" width="86" height="76">
+          <div class="comp__tag">classic · individual · quiz</div>
+          <h3 class="h3">CodeGuru</h3>
+          <p class="small">The original competition, for students up to 18. Two stages of quizzes: mathematical thinking, problem solving, originality, and computer science knowledge. The top three receive job offers from the companies that back the competition.</p>
+          <ul>
+            <li>Individual, two stages</li>
+            <li>Past papers in the archive</li>
+            <li>Prizes and job offers for the top three</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sponsors">
+    <div class="wrap">
+      <div class="sect-head sect-head--center" data-reveal>
+        <p class="eyebrow eyebrow--center">supporters</p>
+        <h2 class="h2">The people behind the arena</h2>
+        <p class="lead" style="text-align:center">The competition runs thanks to industry, academia, government bodies and nonprofits. Thank you to everyone who has helped over the years.</p>
+      </div>
+      <div class="marquee" style="margin-top:30px" data-reveal>
+        <div class="marquee__track">
+          <img src="../Xtreme/sponsors_pics/8200.jpg" alt="8200 alumni" loading="lazy">
+          <img src="../Xtreme/sponsors_pics/Matzov.png" alt="Matzov" loading="lazy">
+          <img src="../Xtreme/sponsors_pics/ibm.jpg" alt="IBM" loading="lazy">
+          <img src="../classic/images/Sponsors/Citi.png" alt="Citi" loading="lazy">
+          <img src="../Xtreme/sponsors_pics/weiseman_ins.jpg" alt="Weizmann Institute" loading="lazy">
+          <img src="../Xtreme/sponsors_pics/herzelia_interdisp.jpg" alt="Reichman University" loading="lazy">
+          <img src="../Xtreme/sponsors_pics/ort.jpg" alt="ORT" loading="lazy">
+          <img src="../Xtreme/sponsors_pics/tikshuv.jpg" alt="Tikshuv" loading="lazy">
+          <img src="../Xtreme/sponsors_pics/magshimim.png" alt="Magshimim" loading="lazy">
+          <img src="../Xtreme/sponsors_pics/aladdin.jpg" alt="Aladdin" loading="lazy">
+          <img src="../Xtreme/sponsors_pics/edu_gov.jpg" alt="Ministry of Education" loading="lazy">
+          <img src="../Xtreme/sponsors_pics/8200.jpg" alt="" loading="lazy" aria-hidden="true">
+          <img src="../Xtreme/sponsors_pics/Matzov.png" alt="" loading="lazy" aria-hidden="true">
+          <img src="../Xtreme/sponsors_pics/ibm.jpg" alt="" loading="lazy" aria-hidden="true">
+          <img src="../classic/images/Sponsors/Citi.png" alt="" loading="lazy" aria-hidden="true">
+          <img src="../Xtreme/sponsors_pics/weiseman_ins.jpg" alt="" loading="lazy" aria-hidden="true">
+          <img src="../Xtreme/sponsors_pics/herzelia_interdisp.jpg" alt="" loading="lazy" aria-hidden="true">
+          <img src="../Xtreme/sponsors_pics/ort.jpg" alt="" loading="lazy" aria-hidden="true">
+          <img src="../Xtreme/sponsors_pics/tikshuv.jpg" alt="" loading="lazy" aria-hidden="true">
+          <img src="../Xtreme/sponsors_pics/magshimim.png" alt="" loading="lazy" aria-hidden="true">
+          <img src="../Xtreme/sponsors_pics/aladdin.jpg" alt="" loading="lazy" aria-hidden="true">
+          <img src="../Xtreme/sponsors_pics/edu_gov.jpg" alt="" loading="lazy" aria-hidden="true">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band" data-reveal>
+        <div class="cta-band__in">
+          <p class="eyebrow">ready</p>
+          <h2 class="h2">The arena is waiting. Your code is next.</h2>
+          <p class="lead">You can start alone, with no experience, and nothing to install: the first unit teaches assembly from scratch, with exercises in the browser.</p>
+          <div class="hero__cta">
+            <a class="btn btn--green" href="../learn/">Open the path <span class="btn__arrow">→</span></a>
+            <a class="btn btn--ghost" href="https://github.com/Yovaayova/corewars8086/releases/latest" rel="noopener">Download the engine</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <a class="brand" href="../"><img src="../assets/logo-codeguru.png" alt="" width="34" height="53"><span class="brand__txt"><b>CodeGuru</b><span>codeguru</span></span></a>
+        <p class="small" style="margin-top:16px;max-width:34ch">Programming competitions for students in Israel since 2000.</p>
+        <p class="small" style="margin-top:14px"><a class="link link--mono" href="mailto:support@codeguru.co.il">support@codeguru.co.il</a></p>
+      </div>
+      <div>
+        <h4>Xtreme</h4>
+        <ul>
+          <li><a href="../competitions/xtreme/about.html">About the competition</a></li>
+          <li><a href="../competitions/xtreme/tech1.html">Install the engine</a></li>
+          <li><a href="../competitions/xtreme/tech3.html">Write a survivor</a></li>
+          <li><a href="../competitions/xtreme/winners.html">Winners</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Classic</h4>
+        <ul>
+          <li><a href="../competitions/classic/info.html">About</a></li>
+          <li><a href="../competitions/classic/archive.html">Archive</a></li>
+          <li><a href="../competitions/classic/winners.html">Winners</a></li>
+          <li><a href="../competitions/classic/sponsors.html">Supporters</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="../learn/">Learning path</a></li>
+          <li><a href="https://cgx.codeguru.co.il/en-gb/" rel="noopener">Submissions</a></li>
+          <li><a href="https://github.com/codeguru-il" rel="noopener">GitHub</a></li>
+          <li><a href="../" hreflang="he" lang="he">עברית</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <span>© <span data-year>2026</span> CodeGuru · codeguru.co.il</span>
+      <span class="mono">built for the arena</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js" defer></script>
+<script type="module">
+  import { initArena3D } from "../assets/arena3d.js";
+  const c = document.getElementById("arena3d");
+  if (c) initArena3D(c);
+</script>
+</body>
+</html>
