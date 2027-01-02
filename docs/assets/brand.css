@@ -230,6 +230,11 @@ img {
     box-shadow: 0 14px 26px -16px rgba(179, 24, 31, 0.75);
 }
 
+.nav a.btn,
+.nav a.btn:visited {
+    color: #fff;
+}
+
 .btn:hover {
     color: #fff;
     transform: translateY(-2px);
@@ -609,6 +614,11 @@ img {
 }
 
 /* motion ------------------------------------------------------------------ */
+.nav a.btn--ghost,
+.nav a.btn--ghost:visited {
+    color: var(--ink);
+}
+
 .js [data-reveal] {
     opacity: 0;
     transform: translateY(20px);
