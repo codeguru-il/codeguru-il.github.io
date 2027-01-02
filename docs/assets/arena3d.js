@@ -87,6 +87,23 @@ export function initArena3D(canvas, opts = {}) {
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x05050a, 520, 1600);
 
+  // Cheap bloom: draw the scene into a small target, then add it back on top.
+  const glowTarget = new THREE.WebGLRenderTarget(256, 256, { depthBuffer: false });
+  const glowScene = new THREE.Scene();
+  const glowCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const glowQuad = new THREE.Mesh(
+    new THREE.PlaneGeometry(2, 2),
+    new THREE.MeshBasicMaterial({
+      map: glowTarget.texture,
+      blending: THREE.AdditiveBlending,
+      transparent: true,
+      opacity: 0.65,
+      depthTest: false,
+      depthWrite: false
+    })
+  );
+  glowScene.add(glowQuad);
+
   const camera = new THREE.PerspectiveCamera(58, 16 / 9, 1, 3000);
   camera.position.set(0, 74, 300);
   camera.lookAt(0, 0, -430);
@@ -183,6 +200,7 @@ export function initArena3D(canvas, opts = {}) {
     const w = canvas.clientWidth || 800;
     const h = canvas.clientHeight || 520;
     renderer.setSize(w, h, false);
+    glowTarget.setSize(Math.max(64, Math.round(w / 4)), Math.max(64, Math.round(h / 4)));
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
   }
@@ -228,7 +246,16 @@ export function initArena3D(canvas, opts = {}) {
     // texture creep: the memory keeps scrolling
     tex.offset.y = (t * 0.006) % 1;
 
+    // pass 1: low-res copy for the glow
+    renderer.setRenderTarget(glowTarget);
     renderer.render(scene, camera);
+    renderer.setRenderTarget(null);
+    // pass 2: the scene itself, then the glow added on top
+    renderer.render(scene, camera);
+    renderer.autoClear = false;
+    renderer.render(glowScene, glowCamera);
+    renderer.autoClear = true;
+
     raf = requestAnimationFrame(frame);
   }
 
@@ -238,6 +265,9 @@ export function initArena3D(canvas, opts = {}) {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce) {
     renderer.render(scene, camera);
+    renderer.autoClear = false;
+    renderer.render(glowScene, glowCamera);
+    renderer.autoClear = true;
   } else if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
