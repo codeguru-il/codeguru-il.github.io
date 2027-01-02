@@ -24,6 +24,14 @@
   .legacy .table-scroll { overflow-x: auto; }
   .legacy center, .legacy font { all: unset; }
   .legacy span[style] { all: unset; }
+  .updates { border-top: 1px solid var(--line); }
+  .updates__row { display: grid; grid-template-columns: 104px 1fr; gap: 20px; align-items: start;
+                   padding: 15px 0; border-bottom: 1px solid var(--line); }
+  .updates__date { color: var(--ink-3); font-size: 12.5px; letter-spacing: .06em; padding-top: 3px; }
+  .updates__row p { margin: 0; color: var(--ink); font-size: 16px; line-height: 1.6; }
+  @media (max-width: 640px) {
+    .updates__row { grid-template-columns: 1fr; gap: 4px; }
+  }
 </style>
 </head>
 <body>
@@ -85,7 +93,7 @@
 
 <div class="sidebar">
 <center>
-<img src="../../Xtreme/../bug2.jpg" width="200" height="111"></center>
+<img src="../../Xtreme/bug2.jpg" width="200" height="111"></center>
 <h1 class="sidetite">שורדי האקסטרים</h1>
 <p class="sidebartext">
 רוצים לראות איך בונים שורד משלכם?

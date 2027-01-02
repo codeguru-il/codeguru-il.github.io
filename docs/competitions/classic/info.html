@@ -24,6 +24,14 @@
   .legacy .table-scroll { overflow-x: auto; }
   .legacy center, .legacy font { all: unset; }
   .legacy span[style] { all: unset; }
+  .updates { border-top: 1px solid var(--line); }
+  .updates__row { display: grid; grid-template-columns: 104px 1fr; gap: 20px; align-items: start;
+                   padding: 15px 0; border-bottom: 1px solid var(--line); }
+  .updates__date { color: var(--ink-3); font-size: 12.5px; letter-spacing: .06em; padding-top: 3px; }
+  .updates__row p { margin: 0; color: var(--ink); font-size: 16px; line-height: 1.6; }
+  @media (max-width: 640px) {
+    .updates__row { grid-template-columns: 1fr; gap: 4px; }
+  }
 </style>
 </head>
 <body>
@@ -52,13 +60,11 @@
   <p class="eyebrow">classic · info</p>
   <h1 class="h1" style="font-size:clamp(1.9rem,4.2vw,3.2rem);margin-top:14px">על קודגורו</h1>
   <p class="lead" style="margin-top:14px">התחרות המקורית: שני שלבים, אישי, עד גיל 18</p>
-  <div class="tags" style="margin-top:22px"><a class="tag tag--red" href="info.html">על קודגורו</a><a class="tag" href="jobs.html">פרסים מגניבים</a><a class="tag" href="links.html">קישורים</a><a class="tag" href="sponsors.html">ספונסרים ותודות</a><a class="tag" href="archive.html">ארכיון</a><a class="tag" href="winners.html">זוכים מכל הזמנים</a><a class="tag" href="oded.html">עודד מרגלית</a></div>
+  <div class="tags" style="margin-top:22px"><a class="tag tag--red" href="info.html">על קודגורו</a><a class="tag" href="jobs.html">פרסים מגניבים</a><a class="tag" href="links.html">קישורים</a><a class="tag" href="sponsors.html">ספונסרים ותודות</a><a class="tag" href="archive.html">ארכיון</a><a class="tag" href="winners.html">זוכים מכל הזמנים</a><a class="tag" href="oded.html">עודד מרגלית</a><a class="tag" href="updates.html">עדכונים</a></div>
   <hr class="rule" style="margin-block:clamp(24px,4vw,40px)">
   <article class="legacy">
     <header>
-                <iframe src="../../classic/header.html" style="width: 100%; border: none; overflow: hidden; height: 260px;"
-                 onload="this.style.height=this.contentDocument.body.scrollHeight +'px';">
-                </iframe>
+                
         </header>
 
 	<section>
@@ -86,9 +92,7 @@
 	</section>
 
         <footer>
-                <iframe src="../../classic/footer.html" style="width: 100%; border: none; overflow: hidden; height: 80px;"
-                 onload="this.style.height=this.contentDocument.body.scrollHeight +'px';">
-                </iframe>
+                
         </footer>
   </article>
   
