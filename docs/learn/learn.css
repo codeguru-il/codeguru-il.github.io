@@ -199,3 +199,52 @@
 
 /* unit nav on lesson page */
 .lesson-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+
+
+/* ---------- hub v2: the arena behind the path ---------- */
+.learn-hero { position: relative; overflow: hidden; isolation: isolate; }
+.learn-hero__scene {
+  position: absolute; inset-inline: 0; top: 0;
+  height: 100%;
+  z-index: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.30) 0%, #000 18%, #000 44%, rgba(0,0,0,.55) 70%, transparent 96%);
+          mask-image: linear-gradient(180deg, rgba(0,0,0,.30) 0%, #000 18%, #000 44%, rgba(0,0,0,.55) 70%, transparent 96%);
+  opacity: 1;
+}
+.learn-hero__scene canvas { width: 100%; height: 100%; display: block; }
+.learn-hero__scrim {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(58% 72% at 76% 46%, rgba(6,6,10,.97) 0%, rgba(6,6,10,.72) 55%, rgba(6,6,10,0) 100%),
+    linear-gradient(180deg, rgba(6,6,10,.9) 0%, rgba(6,6,10,.2) 22%, rgba(6,6,10,0) 50%);
+}
+.learn-hero__in { position: relative; z-index: 1; }
+
+/* progress ring reads like a survivor ring */
+.ring { width: 156px; height: 156px; box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 0 44px -12px rgba(61,255,158,.45); }
+.ring__n { font-size: 24px; letter-spacing: -.02em; }
+.ring__n small { font-size: 9px; letter-spacing: .22em; }
+
+/* unit badges become rings on the path */
+.unit__badge { border-radius: 50%; font-size: 13px; letter-spacing: .02em; }
+.unit.is-open .unit__badge { box-shadow: 0 0 0 4px rgba(255,43,61,.12), 0 0 26px -6px rgba(255,43,61,.6); }
+.unit.is-done .unit__badge { box-shadow: 0 0 0 4px rgba(61,255,158,.10); }
+.unit__head:hover .unit__badge { transform: translateY(-2px) scale(1.03); }
+.path::before { inset-inline-start: 27px; width: 1px; opacity: .8; }
+
+/* the three closing cards: editorial, number-led, no icon chips */
+.grid--3 .card { padding-top: 22px; border-top: 1px solid var(--line-2); background: none; border-inline: 0; border-bottom: 0; border-radius: 0; }
+.grid--3 .card__ico {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--red); background: none; border: 0; padding: 0; width: auto; height: auto; border-radius: 0;
+}
+.grid--3 .card h3 { margin-top: 10px; font-size: 1.15rem; }
+.grid--3 .card p { margin-top: 8px; }
+
+.learn-hero .panel { background: rgba(8,8,13,.92); backdrop-filter: blur(10px); }
+.learn-hero { padding-bottom: clamp(28px, 5vw, 56px); }
+
+/* tighter rhythm on the hub: it is a list, not a landing page */
+.learn-hero + .section--tight { padding-block: clamp(24px, 3vw, 44px); border-top: 0; }
+.learn-hero + .section--tight + .section { padding-top: clamp(32px, 4vw, 60px); }
+#units + .section { padding-block: clamp(40px, 5vw, 76px); }

@@ -51,6 +51,8 @@
 <main id="main">
   <section class="learn-hero">
     <div class="hero__grid" aria-hidden="true"></div>
+    <div class="learn-hero__scene" aria-hidden="true"><canvas id="learn-arena"></canvas></div>
+    <div class="learn-hero__scrim" aria-hidden="true"></div>
     <div class="wrap learn-hero__in">
       <div>
         <p class="eyebrow" data-reveal>learning path</p>
@@ -142,5 +144,11 @@
 <script src="course-3.js"></script>
 <script src="learn.js"></script>
 <script src="../assets/site.js" defer></script>
+<script type="module">
+  const c = document.getElementById("learn-arena");
+  if (c && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    import("../assets/arena3d.js").then(({ initArena3D }) => initArena3D(c)).catch(() => {});
+  }
+</script>
 </body>
 </html>
