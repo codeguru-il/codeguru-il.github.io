@@ -64,24 +64,18 @@
                 </div>
             </div>
 
-            <div class="sphere-stage" aria-hidden="true">
-                <div class="sphere">
-                    <div class="sphere__ring"></div>
-                    <div class="sphere__ring"></div>
-                    <div class="sphere__ring"></div>
-                    <div class="sphere__ring"></div>
-                    <div class="sphere__ring"></div>
-                    <div class="sphere__ring"></div>
-                    <div class="sphere__ring"></div>
-                    <div class="sphere__ring sphere__ring--red"></div>
-                    <div class="sphere__ring sphere__ring--red sphere__ring--h1"></div>
-                    <div class="sphere__ring sphere__ring--red sphere__ring--h2"></div>
-                    <div class="sphere__ring sphere__ring--red sphere__ring--h3"></div>
-                    <div class="sphere__core"></div>
+            <div class="arena-panel" aria-hidden="true">
+                <div class="arena-panel__screen">
+                    <canvas data-arena></canvas>
                 </div>
-                <span class="sphere__label">assembly · teams · arena</span>
-                <div class="sphere-stage__shadow"></div>
+                <div class="arena-panel__meta">
+                    <span class="live">זירה חיה</span>
+                    <span>256 × 256</span>
+                    <span>64KB</span>
+                </div>
+                <p class="arena-panel__cap">כך נראית הזירה בזמן אמת: כל שורד כותב בתים לזיכרון, ומי שדורך על קוד של יריב מודח.</p>
             </div>
+</div>
         </div>
     </section>
 
@@ -287,5 +281,6 @@
 </footer>
 
 <script src="assets/site.js" defer></script>
+<script src="assets/arena.js" defer></script>
 </body>
 </html>
