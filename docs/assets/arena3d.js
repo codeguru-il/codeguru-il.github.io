@@ -1,7 +1,7 @@
 /* CodeGuru — 3D arena hero scene (Three.js), matching the promo video:
    the arena floor is raw memory (hex rows), survivors are glowing rings with
    coloured trails, camera drifts low over the grid toward the horizon. */
-import * as THREE from "./vendor/three.module.js";
+import * as THREE from "./vendor/three.module.min.js";
 
 const NAMES = ["VIPER", "CARPET", "STRIDER", "ZOMBIE", "SNIPER", "NECRO"];
 const COLORS = ["#ff2b3d", "#ffa02b", "#3dff9e", "#39d7ff", "#b07bff", "#ff6070"];

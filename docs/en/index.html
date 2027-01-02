@@ -385,9 +385,23 @@ start:
 
 <script src="../assets/site.js" defer></script>
 <script type="module">
-  import { initArena3D } from "../assets/arena3d.js";
-  const c = document.getElementById("arena3d");
-  if (c) initArena3D(c);
+  // The 3D scene is ~650KB: load it after the page is usable, and only when the
+  // arena panel is actually on screen.
+  const canvas = document.getElementById("arena3d");
+  if (canvas) {
+    const start = () => {
+      import("../assets/arena3d.js").then(({ initArena3D }) => initArena3D(canvas)).catch(() => {});
+    };
+    const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 800));
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); idle(); }
+      }, { rootMargin: "200px" });
+      io.observe(canvas);
+    } else {
+      window.addEventListener("load", idle);
+    }
+  }
 </script>
 </body>
 </html>
