@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>שיעור · מסלול הלמידה — קודגורו אקסטרים</title>
+    <meta name="theme-color" content="#f6f1e6">
+    <link rel="icon" href="../favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Heebo:wght@300;400;500;700;800&family=Space+Mono:wght@400;700&display=swap">
+    <link rel="stylesheet" href="../assets/brand.css">
+    <link rel="stylesheet" href="learn.css">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<header class="site-header learn-header">
+    <div class="wrap">
+        <a class="brand" href="../">
+            <svg class="brand__sphere" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="26" r="18" fill="#f6f1e6" stroke="#10142a" stroke-width="1.6"/>
+                <path d="M14 26a18 18 0 0 1 36 0" fill="none" stroke="#b3181f" stroke-width="1.6"/>
+                <path d="M32 44c3.4 0 6.2 2.8 6.2 6.2 0 2-.9 3.8-2.4 5l5.2 8.8h-4.9l-4.1-7-4.1 7h-4.9l5.2-8.8a6.2 6.2 0 0 1-2.4-5C25.8 46.8 28.6 44 32 44Z" fill="#10142a"/>
+            </svg>
+            <span>Code<em>Guru</em> Xtreme</span>
+        </a>
+        <nav class="nav" aria-label="ניווט">
+            <a href="../">דף הבית</a>
+            <a href="index.html">המסלול</a>
+            <a href="../Xtreme/">התחרות</a>
+            <a class="btn btn--sm" href="https://cgx.codeguru.co.il/">לאתר ההגשות</a>
+        </nav>
+    </div>
+</header>
+
+<div class="lesson-bar" aria-hidden="true"><div class="lesson-bar__fill" id="read-progress"></div></div>
+
+<main>
+    <div class="wrap">
+        <div class="lesson-head">
+            <div class="lesson-head__meta">
+                <span id="lesson-tag">יסודות</span>
+                <span aria-hidden="true">·</span>
+                <span id="lesson-time">4 דק׳</span>
+                <span aria-hidden="true">·</span>
+                <span id="lesson-index">שיעור 1 מתוך 8</span>
+            </div>
+            <h1 id="lesson-title">טוען…</h1>
+        </div>
+
+        <div class="lesson-layout">
+            <article class="lesson-body" id="lesson-body"></article>
+
+            <aside class="lesson-aside">
+                <div class="aside-card">
+                    <h4>במסלול</h4>
+                    <ol id="aside-list"></ol>
+                </div>
+                <div class="aside-card">
+                    <h4>חומר רקע</h4>
+                    <div id="lesson-links"></div>
+                </div>
+                <div class="aside-card">
+                    <h4>ההתקדמות שלכם</h4>
+                    <div id="aside-progress" class="mono" style="letter-spacing:0.08em"></div>
+                </div>
+            </aside>
+        </div>
+
+        <div class="done-banner" id="done-banner">
+            <b>✓</b>
+            <span>סיימתם את השיעור. <span id="done-xp"></span></span>
+        </div>
+
+        <nav class="lesson-nav" id="lesson-nav"></nav>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap site-footer__inner">
+        <div>
+            <a class="brand" href="../"><span>Code<em>Guru</em></span></a>
+            <p style="margin:0.6rem 0 0"><small>עמותת קודגורו · מסלול לימוד אקסטרים</small></p>
+        </div>
+        <nav aria-label="ניווט תחתון">
+            <a href="index.html">המסלול</a>
+            <a href="../Xtreme/takanon.html">תקנון</a>
+            <a href="mailto:support@codeguru.co.il?subject=CodeGuru%20Xtreme%20learning">צור קשר</a>
+        </nav>
+    </div>
+</footer>
+
+<script src="course.js"></script>
+<script src="learn.js"></script>
+</body>
+</html>
