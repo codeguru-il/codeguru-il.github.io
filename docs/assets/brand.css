@@ -667,6 +667,33 @@ img {
 
 
 
+
+.ticks {
+    list-style: none;
+    margin: 0 0 1.1rem;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+}
+
+.ticks li {
+    position: relative;
+    padding-inline-start: 1.35rem;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+}
+
+.ticks li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.55em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--red);
+}
+
 /* compact header on phones ---------------------------------------------- */
 @media (max-width: 620px) {
     .site-header .wrap {
