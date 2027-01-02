@@ -282,9 +282,7 @@
   }
 
   function go(dir) {
-    var wasDone = stepDone;
     if (dir > 0 && !stepDone) return;
-    if (dir > 0 && wasDone && entry.lesson.steps[step].t !== "concept") correctThisLesson++;
     fb = null;
     step += dir;
     if (step >= entry.lesson.steps.length) { finish(); return; }

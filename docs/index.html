@@ -25,6 +25,10 @@
   }
   .arena-log__line:last-child { color: var(--green); }
   .arena-log__line:first-child { color: var(--dim); }
+  .arena3d-frame { position: relative; aspect-ratio: 16 / 11; }
+  .arena3d-frame canvas { width: 100%; height: 100%; display: block; }
+  .arena3d-frame::after { content:""; position:absolute; inset:0; pointer-events:none; background: radial-gradient(120% 90% at 50% 40%, transparent 45%, rgba(3,3,6,.85) 100%); }
+  .arena3d-legend { position: absolute; inset-inline-end: 10px; top: 10px; display: grid; gap: 2px; font-family: var(--mono); font-size: 10.5px; text-align: right; opacity: .9; }
   .demo-grid { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,.65fr); gap: 16px; }
   @media (max-width: 900px) { .demo-grid { grid-template-columns: 1fr; } }
   .winners-row { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; padding-block: 12px; border-bottom: 1px solid var(--line); }
@@ -112,16 +116,26 @@
       </div>
 
       <div class="hero__side" data-reveal style="--d:200ms">
-        <div class="panel arena-panel" data-arena-host data-tilt="4">
+        <div class="panel arena-panel" data-tilt="4" style="position:relative">
           <div class="panel__bar">
             <span class="dot dot--r"></span><span class="dot dot--g"></span><span class="dot dot--b"></span>
-            <span class="spacer">arena · 64KB</span>
+            <span class="spacer">arena · 3d session view</span>
           </div>
-          <div class="arena-frame">
-            <canvas data-arena data-step="58" aria-label="הדגמה מונפשת של זירת קודגורו"></canvas>
-            <div class="arena-hud"></div>
+          <div class="arena3d-frame">
+            <canvas id="arena3d" aria-label="זירת קודגורו בתלת מימד"></canvas>
+            <div class="arena3d-legend">
+              <span style="color:#ff2b3d">VIPER</span>
+              <span style="color:#ffa02b">CARPET</span>
+              <span style="color:#3dff9e">STRIDER</span>
+              <span style="color:#39d7ff">ZOMBIE</span>
+              <span style="color:#b07bff">SNIPER</span>
+              <span style="color:#ff6070">NECRO</span>
+            </div>
           </div>
-          <div class="arena-log" aria-live="polite"></div>
+          <div class="arena-log" aria-live="polite" style="direction:ltr;text-align:left">
+            <div class="arena-log__line">session started · 6 survivors · 64KB arena</div>
+          </div>
+        </div>
         </div>
 
         <div class="panel">
@@ -552,5 +566,10 @@ start:
 
 <script src="assets/site.js" defer></script>
 <script src="assets/arena.js" defer></script>
+<script type="module">
+  import { initArena3D } from "./assets/arena3d.js";
+  const c = document.getElementById("arena3d");
+  if (c) initArena3D(c);
+</script>
 </body>
 </html>
