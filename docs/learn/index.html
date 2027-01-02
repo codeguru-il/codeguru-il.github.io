@@ -1,131 +1,146 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>מסלול הלמידה — קודגורו אקסטרים</title>
-    <meta name="description" content="מסלול לימוד קצר ומעשי לאקסטרים: הזירה, אסמבלי 8086, המפציץ, התותח, שכפול והגשה. עם תרגול ומעקב התקדמות.">
-    <meta name="theme-color" content="#f6f1e6">
-    <link rel="icon" href="../favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Heebo:wght@300;400;500;700;800&family=Space+Mono:wght@400;700&display=swap">
-    <link rel="stylesheet" href="../assets/brand.css">
-    <link rel="stylesheet" href="learn.css">
-    <script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מסלול הלימוד · קודגורו אקסטרים</title>
+<meta name="description" content="מסלול לימוד מלא לקודגורו אקסטרים: אסמבלי 8086 מאפס, חוקי הזירה, פצצות, הגנה, עבודת צוות וזומבים. שיעורים קצרים עם תרגילים.">
+<meta name="theme-color" content="#06060a">
+<link rel="icon" href="../assets/favicon-256.png" type="image/png">
+<link rel="stylesheet" href="../assets/brand.css">
+<link rel="stylesheet" href="learn.css">
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">דלג לתוכן</a>
 
-<header class="site-header learn-header">
-    <div class="wrap">
-        <a class="brand" href="../">
-            <svg class="brand__sphere" viewBox="0 0 64 64" aria-hidden="true">
-                <circle cx="32" cy="28" r="20" fill="#f6f1e6" stroke="#10142a" stroke-width="2"/>
-                <path d="M12 28a20 20 0 0 1 40 0" fill="none" stroke="#b3181f" stroke-width="2.2"/>
-                <path d="M12 28a20 20 0 0 0 40 0" fill="none" stroke="#10142a" stroke-width="1" opacity="0.35"/>
-            </svg>
-            <span>Code<em>Guru</em> Xtreme</span>
-        </a>
-        <nav class="nav" aria-label="ניווט">
-            <a href="../">לדף הבית</a>
-            <a href="../Xtreme/">התחרות</a>
-            <a href="index.html" aria-current="page">לימוד</a>
-            <a href="../Xtreme/tutorial/index.htm">המדריך הרשמי</a>
-            <a class="btn btn--sm" href="https://cgx.codeguru.co.il/">לאתר ההגשות</a>
-        </nav>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="../" aria-label="קודגורו, לדף הבית">
+      <img src="../assets/logo-codeguru.png" alt="" width="34" height="53">
+      <span class="brand__txt"><b>קודגורו</b><span>learn</span></span>
+    </a>
+    <nav class="nav__links" aria-label="ניווט ראשי">
+      <a href="../#what">מה זה</a>
+      <a href="./">המסלול</a>
+      <a href="#units">היחידות</a>
+      <a href="../Xtreme/tech.htm">המדריך</a>
+      <a href="../Xtreme/tech4.htm">טכניקות</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--sm" href="#units">להתחלה <span class="btn__arrow">→</span></a>
+      <button class="nav__burger" aria-label="פתיחת תפריט" aria-expanded="false"><span></span></button>
     </div>
+  </div>
 </header>
 
-<main>
-    <section class="learn-hero">
-        <div class="wrap learn-hero__grid">
-            <div>
-                <span class="eyebrow">מסלול לימוד · 8 שיעורים</span>
-                <h1>לומדים אקסטרים,<br>שיעור אחר שיעור</h1>
-                <p class="lede">
-                    המסלול הזה בנוי על החוברת הרשמית של קודגורו אקסטרים ועל דפי התחרות.
-                    כל שיעור קצר, עם קוד אמיתי ומבחן של שלוש שאלות בסוף.
-                </p>
-                <div class="hero__actions">
-                    <a class="btn" id="continue-btn" href="lesson.html?id=about">מתחילים מהשיעור הראשון</a>
-                    <a class="btn btn--ghost" href="../Xtreme/tutorial/cgxg.pdf" target="_blank" rel="noopener">החוברת המלאה (PDF)</a>
-                </div>
-            </div>
-            <div>
-                <img src="../assets/xtreme-logo.jpg" alt="CodeGuru Xtreme" style="display:block; width: 96px; height: 96px; object-fit: contain; margin: 0 auto 1rem; border-radius: 18px;">
-                <div class="ring" id="ring" style="--p: 0">
-                    <div class="ring__inner">
-                        <span class="ring__value" id="ring-value">0%</span>
-                        <span class="ring__label">הושלמו</span>
-                    </div>
-                </div>
-                <div style="text-align:center">
-                    <span class="xp">XP <b id="xp-value">0</b></span>
-                </div>
-            </div>
-        </div>
-    </section>
+<div class="sheet" aria-hidden="true">
+  <div class="sheet__top">
+    <a class="brand" href="../"><img src="../assets/logo-codeguru.png" alt="" width="30" height="47"><span class="brand__txt"><b>קודגורו</b><span>learn</span></span></a>
+    <button class="sheet__close" aria-label="סגירת תפריט">✕</button>
+  </div>
+  <nav class="sheet__links" aria-label="ניווט למובייל">
+    <a href="../">דף הבית <span>↗</span></a>
+    <a href="#units">היחידות <span>01</span></a>
+    <a href="../Xtreme/tech.htm">המדריך <span>02</span></a>
+    <a href="../Xtreme/winners.htm">זוכים <span>03</span></a>
+  </nav>
+  <div class="small mono">support@codeguru.co.il</div>
+</div>
 
-    <section class="section section--tight">
-        <div class="wrap">
-            <div class="section-head">
-                <div>
-                    <span class="eyebrow">המסלול</span>
-                    <h2>מה לומדים כאן</h2>
-                </div>
-                <p class="mono" id="path-summary" style="margin:0"></p>
-            </div>
-            <div class="path" id="path"></div>
+<main id="main">
+  <section class="learn-hero">
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="wrap learn-hero__in">
+      <div>
+        <p class="eyebrow" data-reveal>learning path</p>
+        <h1 class="h1" style="font-size:clamp(2rem,4.6vw,3.6rem);margin-top:14px" data-reveal>
+          ללמוד לבנות שורד.<br><span style="color:var(--red)">מאפס, בלי רקע.</span>
+        </h1>
+        <p class="lead" style="margin-top:18px" data-reveal style="--d:80ms">
+          אחד עשר פרקים, ארבעים ואחד שיעורים קצרים. כל שיעור הוא שניים עד חמישה צעדים:
+          רעיון, קטע קוד אמיתי, ושאלה אחת או תרגיל כתיבה. בסוף המסלול יש לכם שורד שרץ בזירה.
+        </p>
+        <div class="hero__cta" style="margin-top:26px" data-reveal>
+          <a class="btn btn--green" data-resume href="lesson.html?l=u0l1">מתחילים את השיעור הראשון <span class="btn__arrow">→</span></a>
+          <a class="btn btn--ghost" href="#units">לראות את כל היחידות</a>
         </div>
-    </section>
+        <p class="small mono" style="margin-top:20px" data-count-done data-reveal>0 מתוך 41 שיעורים</p>
+      </div>
+      <div style="display:grid;gap:18px;justify-items:center" data-reveal style="--d:120ms">
+        <div class="ring" data-ring><span class="ring__n">0%<small>הושלם</small></span></div>
+        <div class="panel" style="width:100%">
+          <div class="panel__bar"><span class="dot dot--g"></span><span class="spacer">your progress</span></div>
+          <div style="padding:14px 16px">
+            <div class="kv">
+              <div class="kv__row"><span>נקודות ניסיון</span><b data-xp>0</b></div>
+              <div class="kv__row"><span>שיעורים</span><b>41</b></div>
+              <div class="kv__row"><span>יחידות</span><b>11</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section class="section section--tight">
-        <div class="wrap">
-            <div class="cards">
-                <div class="card" data-reveal>
-                    <span class="card__tag">איך לומדים</span>
-                    <h3>קוראים, מריצים, עונים</h3>
-                    <p>
-                        כל שיעור מסתיים במבחן קצר. תשובה נכונה מזכה בנקודות, ותשובה שגויה מסבירה למה —
-                        כך לומדים מהטעות במקום לחזור עליה בזירה.
-                    </p>
-                </div>
-                <div class="card" data-reveal="80">
-                    <span class="card__tag">התקדמות</span>
-                    <h3>נשמר במחשב שלכם</h3>
-                    <p>
-                        ההתקדמות נשמרת בדפדפן (localStorage) ואינה נשלחת לשום מקום. אותו מחשב — אותה התקדמות.
-                    </p>
-                </div>
-                <div class="card" data-reveal="160">
-                    <span class="card__tag">חומר רקע</span>
-                    <h3>החוברת הרשמית</h3>
-                    <p>
-                        כל שיעור מקשר לפרק המתאים בחוברת "קודגורו אקסטרים או שפת סף כמשחק" —
-                        כדי שאפשר תמיד לחזור למקור.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="stats" data-reveal>
+        <div class="stat"><div class="stat__n">41</div><div class="stat__l">שיעורים</div></div>
+        <div class="stat"><div class="stat__n">11</div><div class="stat__l">יחידות</div></div>
+        <div class="stat"><div class="stat__n">4</div><div class="stat__l">שעות בסך הכל</div></div>
+        <div class="stat"><div class="stat__n">0</div><div class="stat__l">דקות התקנה כדי להתחיל</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="units">
+    <div class="wrap">
+      <div class="sect-head" data-reveal style="margin-bottom:26px">
+        <p class="eyebrow">the path</p>
+        <h2 class="h2">היחידות</h2>
+        <p class="lead">הסדר הוא המלצה, לא חוק. מי שכבר יודע אסמבלי יכול לדלג ליחידה 02.</p>
+      </div>
+      <div class="path" data-path></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid--3">
+        <article class="card" data-reveal>
+          <div class="card__ico">source</div>
+          <h3>מבוסס על החומר הרשמי</h3>
+          <p>המדריך של גבהים, מצגות ההכשרה של צוות התחרות, סרטי ההדרכה של עונות 17 עד 20, וקוד השורדים מהארכיון.</p>
+        </article>
+        <article class="card" data-reveal style="--d:80ms">
+          <div class="card__ico">practice</div>
+          <h3>כל שיעור נגמר בתרגיל</h3>
+          <p>שאלה, חישוב או השלמת קוד. אין שיעור שמסתיים בלי לבדוק שהבנתם, ואין מבחן בסוף.</p>
+        </article>
+        <article class="card" data-reveal style="--d:160ms">
+          <div class="card__ico">next</div>
+          <h3>ואז הזירה</h3>
+          <p>בסוף המסלול יש לכם שורד עובד. מורידים את המנוע, מריצים אותו מול שורדי הדוגמה, ומגישים לתחרות.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="site-footer">
-    <div class="wrap site-footer__inner">
-        <div>
-            <a class="brand" href="../"><span>Code<em>Guru</em></span></a>
-            <p style="margin:0.6rem 0 0"><small>עמותת קודגורו · מסלול לימוד אקסטרים</small></p>
-        </div>
-        <nav aria-label="ניווט תחתון">
-            <a href="../Xtreme/">אקסטרים</a>
-            <a href="../Xtreme/takanon.html">תקנון</a>
-            <a href="../classic/archive.html">ארכיון</a>
-            <a href="mailto:support@codeguru.co.il?subject=CodeGuru%20Xtreme%20learning">צור קשר</a>
-        </nav>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© <span data-year>2026</span> קודגורו</span>
+      <span class="mono"><a href="../">codeguru.co.il</a> · <a href="../Xtreme/tech.htm">official guide</a></span>
     </div>
+  </div>
 </footer>
 
-<script src="course.js"></script>
+<script src="course-1.js"></script>
+<script src="course-2.js"></script>
+<script src="course-3.js"></script>
 <script src="learn.js"></script>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

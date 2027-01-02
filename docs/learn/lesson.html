@@ -1,97 +1,43 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>שיעור · מסלול הלמידה — קודגורו אקסטרים</title>
-    <meta name="theme-color" content="#f6f1e6">
-    <link rel="icon" href="../favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Heebo:wght@300;400;500;700;800&family=Space+Mono:wght@400;700&display=swap">
-    <link rel="stylesheet" href="../assets/brand.css">
-    <link rel="stylesheet" href="learn.css">
-    <script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור · קודגורו</title>
+<meta name="theme-color" content="#06060a">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon-256.png" type="image/png">
+<link rel="stylesheet" href="../assets/brand.css">
+<link rel="stylesheet" href="learn.css">
 </head>
-<body>
+<body class="lesson-page">
+<div class="progress" aria-hidden="true"></div>
 
-<header class="site-header learn-header">
-    <div class="wrap">
-        <a class="brand" href="../">
-            <svg class="brand__sphere" viewBox="0 0 64 64" aria-hidden="true">
-                <circle cx="32" cy="28" r="20" fill="#f6f1e6" stroke="#10142a" stroke-width="2"/>
-                <path d="M12 28a20 20 0 0 1 40 0" fill="none" stroke="#b3181f" stroke-width="2.2"/>
-                <path d="M12 28a20 20 0 0 0 40 0" fill="none" stroke="#10142a" stroke-width="1" opacity="0.35"/>
-            </svg>
-            <span>Code<em>Guru</em> Xtreme</span>
-        </a>
-        <nav class="nav" aria-label="ניווט">
-            <a href="../">דף הבית</a>
-            <a href="index.html">המסלול</a>
-            <a href="../Xtreme/">התחרות</a>
-            <a class="btn btn--sm" href="https://cgx.codeguru.co.il/">לאתר ההגשות</a>
-        </nav>
-    </div>
+<header class="lbar">
+  <div class="wrap lbar__in">
+    <a class="lbar__close" href="./" aria-label="חזרה למסלול">✕</a>
+    <div class="lbar__track" role="progressbar" aria-label="התקדמות בשיעור"><div class="lbar__fill" data-bar></div></div>
+    <span class="lbar__xp" data-lesson-xp>0 XP</span>
+  </div>
 </header>
 
-<div class="lesson-bar" aria-hidden="true"><div class="lesson-bar__fill" id="read-progress"></div></div>
-
-<main>
-    <div class="wrap">
-        <div class="lesson-head">
-            <div class="lesson-head__meta">
-                <span id="lesson-tag">יסודות</span>
-                <span aria-hidden="true">·</span>
-                <span id="lesson-time">4 דק׳</span>
-                <span aria-hidden="true">·</span>
-                <span id="lesson-index">שיעור 1 מתוך 8</span>
-            </div>
-            <h1 id="lesson-title">טוען…</h1>
-        </div>
-
-        <div class="lesson-layout">
-            <article class="lesson-body" id="lesson-body"></article>
-
-            <aside class="lesson-aside">
-                <div class="aside-card">
-                    <h4>במסלול</h4>
-                    <ol id="aside-list"></ol>
-                </div>
-                <div class="aside-card">
-                    <h4>חומר רקע</h4>
-                    <div id="lesson-links"></div>
-                </div>
-                <div class="aside-card">
-                    <h4>ההתקדמות שלכם</h4>
-                    <div id="aside-progress" class="mono" style="letter-spacing:0.08em"></div>
-                </div>
-            </aside>
-        </div>
-
-        <div class="done-banner" id="done-banner">
-            <b>✓</b>
-            <span>סיימתם את השיעור. <span id="done-xp"></span></span>
-        </div>
-
-        <nav class="lesson-nav" id="lesson-nav"></nav>
-    </div>
+<main class="lmain" data-lesson>
+  <div data-stage></div>
 </main>
 
-<footer class="site-footer">
-    <div class="wrap site-footer__inner">
-        <div>
-            <a class="brand" href="../"><span>Code<em>Guru</em></span></a>
-            <p style="margin:0.6rem 0 0"><small>עמותת קודגורו · מסלול לימוד אקסטרים</small></p>
-        </div>
-        <nav aria-label="ניווט תחתון">
-            <a href="index.html">המסלול</a>
-            <a href="../Xtreme/takanon.html">תקנון</a>
-            <a href="mailto:support@codeguru.co.il?subject=CodeGuru%20Xtreme%20learning">צור קשר</a>
-        </nav>
+<footer class="lfoot">
+  <div class="wrap lfoot__in">
+    <span class="lfoot__hint" data-hint></span>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn--ghost btn--sm" data-back>חזרה</button>
+      <button class="btn btn--green btn--sm" data-next disabled>המשך <span class="btn__arrow">→</span></button>
     </div>
+  </div>
 </footer>
 
-<script src="course.js"></script>
+<script src="course-1.js"></script>
+<script src="course-2.js"></script>
+<script src="course-3.js"></script>
 <script src="learn.js"></script>
 </body>
 </html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>התחרויות · קודגורו</title>
+<meta name="description" content="קודגורו אקסטרים וקודגורו: איך התחרות עובדת, איך מתחילים, מה החוקים, מה קרה בכל שנה, ומי ניצח.">
+<meta name="theme-color" content="#06060a">
+<link rel="icon" href="../assets/favicon-256.png" type="image/png">
+<link rel="stylesheet" href="../assets/brand.css">
+<style>
+  .anchor-nav { display:flex; flex-wrap:wrap; gap:8px; margin-top:26px; }
+  .anchor-nav a { font-family:var(--mono); font-size:12px; border:1px solid var(--line-2); border-radius:999px; padding:7px 13px; color:var(--ink-2); }
+  .anchor-nav a:hover { border-color:var(--red); color:#fff; }
+  .split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.85fr); gap:clamp(20px,4vw,48px); align-items:start; }
+  @media (max-width:900px){ .split{ grid-template-columns:1fr; } }
+  .list-check { display:grid; gap:9px; }
+  .list-check li { display:flex; gap:10px; font-size:15px; color:var(--ink-2); }
+  .list-check li::before { content:"✓"; color:var(--green); font-size:12px; line-height:1.8; }
+  .timeline { display:grid; gap:0; }
+  .tl { display:grid; grid-template-columns:92px minmax(0,1fr); gap:16px; padding-block:14px; border-bottom:1px solid var(--line); }
+  .tl b { font-family:var(--mono); color:var(--red); font-weight:400; font-size:13px; }
+  .tl p { font-size:15px; color:var(--ink-2); }
+  .year-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:8px; }
+  .year-grid a { border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-family:var(--mono); font-size:13px; color:var(--ink-2); display:flex; justify-content:space-between; }
+  .year-grid a:hover { border-color:var(--red); color:#fff; }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">דלג לתוכן</a>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="../" aria-label="קודגורו, לדף הבית">
+      <img src="../assets/logo-codeguru.png" alt="" width="34" height="53">
+      <span class="brand__txt"><b>קודגורו</b><span>competitions</span></span>
+    </a>
+    <nav class="nav__links" aria-label="ניווט ראשי">
+      <a href="#xtreme">אקסטרים</a>
+      <a href="#guide">המדריך</a>
+      <a href="#rules">החוקים</a>
+      <a href="#history">היסטוריה</a>
+      <a href="#classic">קודגורו הקלאסי</a>
+      <a href="#contact">קשר</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--sm" href="https://cgx.codeguru.co.il/">לאתר ההגשות <span class="btn__arrow">→</span></a>
+      <button class="nav__burger" aria-label="פתיחת תפריט" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="sheet" aria-hidden="true">
+  <div class="sheet__top">
+    <a class="brand" href="../"><img src="../assets/logo-codeguru.png" alt="" width="30" height="47"><span class="brand__txt"><b>קודגורו</b><span>competitions</span></span></a>
+    <button class="sheet__close" aria-label="סגירת תפריט">✕</button>
+  </div>
+  <nav class="sheet__links" aria-label="ניווט למובייל">
+    <a href="#xtreme">אקסטרים <span>01</span></a>
+    <a href="#guide">המדריך <span>02</span></a>
+    <a href="#rules">החוקים <span>03</span></a>
+    <a href="#history">היסטוריה <span>04</span></a>
+    <a href="#classic">קלאסי <span>05</span></a>
+    <a href="../learn/">לומדים <span>06</span></a>
+  </nav>
+  <div class="small mono">support@codeguru.co.il</div>
+</div>
+
+<main id="main">
+
+  <section class="hero" style="padding-top:clamp(92px,11vw,132px)">
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>two competitions</p>
+      <h1 class="h1" style="font-size:clamp(2.1rem,4.8vw,3.8rem);margin-top:16px" data-reveal>
+        שתי דרכים להיכנס לתכנות.<br><span style="color:var(--red)">אחת מהן נגמרת בזירה.</span>
+      </h1>
+      <p class="lead" style="margin-top:20px" data-reveal>
+        קודגורו רצה מאז 2000. קודגורו אקסטרים נוספה ב-2005, ומאז היא התחרות שבה תלמידים כותבים אסמבלי אמיתי,
+        מגינים על הקוד שלהם, ומנסים לשרוד בזירה של 64 קילומטר-בייט מול תוכניות של תלמידים אחרים.
+      </p>
+      <nav class="anchor-nav" data-reveal>
+        <a href="#xtreme">אקסטרים</a>
+        <a href="#guide">איך מתחילים</a>
+        <a href="#rules">תקנון</a>
+        <a href="#history">היסטוריה וארכיון</a>
+        <a href="#classic">קודגורו הקלאסי</a>
+        <a href="#contact">יצירת קשר</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ============ XTREME ============ -->
+  <section class="section" id="xtreme">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <p class="eyebrow" data-reveal>codeguru xtreme</p>
+          <h2 class="h2" style="margin-top:14px" data-reveal>השורד הדיגיטלי</h2>
+          <p class="lead" style="margin-top:16px" data-reveal>
+            תחרות בין תוכניות בזירה וירטואלית. כל תוכנית מייצגת מתחרה, כולן נכתבות באסמבלי 8086 סטנדרטי,
+            נטענות יחד לזיכרון משותף ורצות במקביל. המטרה: לגרום לתוכניות האחרות לקרוס.
+            מי שנשאר אחרון מנצח.
+          </p>
+          <p class="lead" style="margin-top:12px" data-reveal>
+            הפגיעה נעשית בקוד של היריב. אין קבצים, אין רשת, אין מערכת הפעלה. יש זיכרון, אוגרים, ומספר מוגבל של פקודות.
+          </p>
+          <ul class="list-check" style="margin-top:22px" data-reveal>
+            <li>זירה של 65,536 בתים, כל שורד נטען לכתובת אקראית</li>
+            <li>עד 512 בתים לשורד, עד 200,000 סיבובים לקרב</li>
+            <li>קבוצות של עד 5 משתתפים, קטגוריות בוגרים וצעירים</li>
+            <li>שני שורדים לקבוצה, עם זיכרון קבוצתי של 1024 בתים</li>
+            <li>הקונספט מבוסס על Core War, מאמר מ-1984 של א.ק. דיודני</li>
+          </ul>
+        </div>
+        <div class="panel" data-reveal style="--d:80ms">
+          <div class="panel__bar"><span class="dot dot--r"></span><span class="spacer">season 20 · december 2025</span></div>
+          <div style="padding:18px 20px">
+            <div class="kv">
+              <div class="kv__row"><span>קבוצות רשומות</span><b>173</b></div>
+              <div class="kv__row"><span>משתתפים</span><b>469</b></div>
+              <div class="kv__row"><span>אורך שורד</span><b>512B</b></div>
+              <div class="kv__row"><span>זירה</span><b>64KB</b></div>
+              <div class="kv__row"><span>סיבובים</span><b>200,000</b></div>
+            </div>
+            <a class="btn btn--sm" style="margin-top:16px" href="https://cgx.codeguru.co.il/">לאתר ההגשות <span class="btn__arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GUIDE ============ -->
+  <section class="section" id="guide">
+    <div class="wrap">
+      <div class="sect-head" data-reveal>
+        <p class="eyebrow">the official guide</p>
+        <h2 class="h2">איך מתחילים, בפועל</h2>
+        <p class="lead">המדריך הרשמי מחולק לארבעה שלבים. כל אחד מהם קיים גם בעמוד המקורי, וכאן בגרסה מרוכזת עם הקישורים.</p>
+      </div>
+
+      <div class="steps" style="margin-top:28px">
+        <div class="step" data-reveal>
+          <div class="step__n">01</div>
+          <div class="step__b">
+            <h3>התקנת המנוע</h3>
+            <p>מתקינים Java, מורידים את גרסת המנוע האחרונה, מחלצים ומריצים את <span class="mono">cgx.bat</span>. בתיקייה: <span class="mono">bin</span> (המנוע), <span class="mono">survivors</span>, <span class="mono">zombies</span>. כבר עכשיו אפשר לראות קרב בין שורדי הדוגמה.</p>
+            <div class="tags"><a class="tag" href="https://github.com/Yovaayova/corewars8086/releases/latest" rel="noopener">מנוע (GitHub)</a><a class="tag" href="https://shooshx.github.io/corewars8086_js/war/page.html" rel="noopener">מנוע JS בדפדפן</a><a class="tag" href="../Xtreme/tech1.htm">העמוד המקורי</a></div>
+          </div>
+        </div>
+        <div class="step" data-reveal>
+          <div class="step__n">02</div>
+          <div class="step__b">
+            <h3>בניית השורדים והרצתם</h3>
+            <p>צריך מהדר אסמבלי: TASM, MASM, NASM או A86. מקמפלים לקובץ COM ומעתיקים לתיקיית <span class="mono">survivors</span>. קובץ EXE לא יעבוד: הכותרת שלו הורגת את השורד.</p>
+            <div class="tags"><a class="tag" href="https://github.com/codeguru-il/corewars8086-survivors" rel="noopener">שורדים מהעונות הקודמות</a><a class="tag" href="../Xtreme/download/survivors.zip">שורדי דוגמה</a><a class="tag" href="../Xtreme/tech2.htm">העמוד המקורי</a></div>
+          </div>
+        </div>
+        <div class="step" data-reveal>
+          <div class="step__n">03</div>
+          <div class="step__b">
+            <h3>הוראות כתיבה טכניות</h3>
+            <p>קוד 16 ביט בלבד, פקודות 8086 בלבד, קובץ COM, בלי הנחת כתובת טעינה. אוגר AX מחזיק את כתובת הטעינה, ES את הזיכרון הקבוצתי, SS:SP את המחסנית האישית.</p>
+            <div class="tags"><a class="tag" href="../Xtreme/tech3.htm">העמוד המקורי</a><a class="tag" href="../learn/">השיעורים שלנו</a><a class="tag" href="../Xtreme/tutorial/cgxg.pdf">מדריך גבהים (PDF)</a></div>
+          </div>
+        </div>
+        <div class="step" data-reveal>
+          <div class="step__n">04</div>
+          <div class="step__b">
+            <h3>טכניקות מתקדמות</h3>
+            <p>שיתוף פעולה בין שני שורדים דרך ES, האצת שורד עם NRG, פצצה כבדה (int 86h) ופצצה חכמה (int 87h), והגנה על קוד מפני הנדסה לאחור.</p>
+            <div class="tags"><a class="tag" href="../Xtreme/tech4.htm">העמוד המקורי</a><a class="tag" href="../Xtreme/tutorial/CGX1.pdf">חומר הדרכה (PDF)</a><a class="tag" href="http://data.cyber.org.il/assembly/codeguru-slides.pdf" rel="noopener">מצגות ההכשרה</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid--3" style="margin-top:26px">
+        <article class="card" data-reveal>
+          <div class="card__ico">tools</div>
+          <h3>כלי עבודה</h3>
+          <p>שני דיבאגרים, מנוע JS בדפדפן, וקוד המקור של המנוע. כולם בקישורים של המדריך המקורי.</p>
+          <div class="card__foot"><a class="link link--mono" href="../Xtreme/tech.htm">לעמוד הכלים</a></div>
+        </article>
+        <article class="card" data-reveal style="--d:80ms">
+          <div class="card__ico">reading</div>
+          <h3>חומר לימוד</h3>
+          <p>ספר האסמבלי של גבהים, מצגות ההכשרה, תרגילים וקבצים נלווים, והקלטת זום של יהודה אור.</p>
+          <div class="card__foot"><a class="link link--mono" href="http://data.cyber.org.il/assembly/gvahim_assembly_book.pdf" rel="noopener">ספר גבהים</a></div>
+        </article>
+        <article class="card" data-reveal style="--d:160ms">
+          <div class="card__ico">practice</div>
+          <h3>המסלול שלנו</h3>
+          <p>41 שיעורים קצרים שמלמדים את כל מה שבדף הזה, עם תרגילים ובדיקות.</p>
+          <div class="card__foot"><a class="link link--mono" href="../learn/">למסלול הלימוד</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RULES ============ -->
+  <section class="section" id="rules">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <p class="eyebrow" data-reveal>rules</p>
+          <h2 class="h2" style="margin-top:14px" data-reveal>התקנון, בקצרה</h2>
+          <p class="lead" style="margin-top:14px" data-reveal>התחרות מאורגנת כדי לעורר עניין במדעי המחשב ובסייבר, ולכן גם הכללים מכוונים למשחק הוגן וללמידה.</p>
+          <ul class="list-check" style="margin-top:20px" data-reveal>
+            <li>שומרים על כללי תחרות הוגנים</li>
+            <li>לא מחבלים בעבודה של צוותים אחרים</li>
+            <li>לא מעתיקים חלקים מהותיים משורדים שלא כתבתם</li>
+            <li>מידע על שורדים אחרים מושג רק מריצות התחרות והנדסה לאחור של הקבצים שקיבלו כולם</li>
+            <li>מכבדים את הפרטיות של המשתתפים האחרים</li>
+            <li>השופטים הם הסמכות בכל שאלה של חריגה מהכללים</li>
+          </ul>
+          <a class="btn btn--ghost btn--sm" style="margin-top:18px" href="../Xtreme/takanon.html">לתקנון המלא</a>
+        </div>
+        <div class="quote" data-reveal style="--d:80ms">
+          <p>הקוד של כולם נחשף בבוקר יום התחרות. זה לא באג, זה המשחק: יש לכם שעתיים וחצי לשפר את השורד מול מה שלמדתם על היריבים, ואז מגישים גרסה חדשה.</p>
+          <cite>מהדרכת המנטורים, עונה 20</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HISTORY ============ -->
+  <section class="section" id="history">
+    <div class="wrap">
+      <div class="sect-head" data-reveal>
+        <p class="eyebrow">archive</p>
+        <h2 class="h2">עשרים עונות, אלף סיפורים</h2>
+      </div>
+      <div class="timeline" style="margin-top:26px">
+        <div class="tl" data-reveal><b>2000</b><p>קודגורו 1, המרכז הבינתחומי הרצליה. תחילת הדרך.</p></div>
+        <div class="tl" data-reveal><b>2005</b><p>קודגורו אקסטרים 1, מכון ויצמן, 14 קבוצות. יום שלם: בוקר של סימולציות, צהריים של מוקדמות וגמר, וצוות חדשות של ערוץ 2 שמסתובב בין השולחנות.</p></div>
+        <div class="tl" data-reveal><b>2007</b><p>אקסטרים 3: צוות "הוץפוץ" ממקיף י' ראשון לציון במקום הראשון, "נינג'ה" מהריאלי חיפה שני, "אסימוב" מאוסטרובסקי רעננה שלישי.</p></div>
+        <div class="tl" data-reveal><b>2014</b><p>תוכנית "בטא" של קודגורו יוצאת לדרך, ומתחילה את הקשר עם משרד החינוך והכשרות המורים.</p></div>
+        <div class="tl" data-reveal><b>2020</b><p>אקסטרים 16 מתקיימת בזום. שנה שלמה של תחרות מרחוק.</p></div>
+        <div class="tl" data-reveal><b>2025</b><p>אקסטרים 20, 173 קבוצות ו-469 משתתפים. הזוכים בבוגרים: HRZ_L, CallFart, LowKey_WBB. בצעירים: Thefrogs, Code_killer, MTA_Hexellent.</p></div>
+      </div>
+
+      <div class="grid grid--2" style="margin-top:30px">
+        <div data-reveal>
+          <h3 class="h3">ארכיון התחרויות</h3>
+          <p class="small" style="margin-top:8px">שאלונים, תמונות וכתבות מהעונות הקודמות. כל השאלונים של קודגורו זמינים להורדה.</p>
+          <div class="year-grid" style="margin-top:14px">
+            <a href="../classic/archive.html">קודגורו 2000-2018 <span>↗</span></a>
+            <a href="../Xtreme/archive.htm">אקסטרים 1-20 <span>↗</span></a>
+            <a href="../Xtreme/winners.htm">זוכי אקסטרים <span>↗</span></a>
+            <a href="../classic/winners.html">זוכי קודגורו <span>↗</span></a>
+          </div>
+        </div>
+        <div data-reveal style="--d:80ms">
+          <h3 class="h3">מן התקשורת</h3>
+          <ul class="list-check" style="margin-top:10px">
+            <li><a class="link" href="../Xtreme/media.htm">קודגורו: הריאליטי של הגיקים, ynet 2005</a></li>
+            <li><a class="link" href="../Xtreme/media.htm">קח אותי שוויד, נענע 2005</a></li>
+            <li><a class="link" href="../classic/archive.html">עשרות כתבות משנת 2000 ועד היום</a></li>
+            <li><a class="link" href="../Xtreme/photos/index.htm">גלריות מהתחרויות</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:26px" data-reveal>
+        <b>תודה:</b> התחרות נערכת בחסות תעשייה (Citi, Sharpies), אקדמיה (המרכז הבינתחומי הרצליה, מכון ויצמן), גורמים ממלכתיים (אגף התקשוב בצה״ל, יחידת אופק, משרד החינוך) ועמותות (עמותת בוגרי 8200, צמ״ד). עיצוב ופיתוח האתר המקורי: מאיה מרום.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLASSIC ============ -->
+  <section class="section" id="classic">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <p class="eyebrow" data-reveal>codeguru classic</p>
+          <h2 class="h2" style="margin-top:14px" data-reveal>התחרות המקורית</h2>
+          <p class="lead" style="margin-top:16px" data-reveal>
+            תחרות אישית לנוער עד גיל 18, בשני שלבים של שאלונים: שלב המיון עם עשרות שאלות אמריקאיות במחשבים,
+            ידע כללי וחשיבה מקורית, ושלב התחרות הפתוחה עם שאלות קשות יותר. אין צוותים, ואין שימוש בעזרת אדם אחר.
+          </p>
+          <p class="lead" style="margin-top:12px" data-reveal>
+            שלושת המשתתפים הטובים ביותר מקבלים פרסים, ולשלושת המקומות הראשונים מובטחות הצעות עבודה
+            מחברות ההייטק שתומכות בתחרות. זה קרה בפועל להרבה זוכים לאורך השנים.
+          </p>
+          <div class="hero__cta" style="margin-top:20px" data-reveal>
+            <a class="btn btn--ghost btn--sm" href="../classic/info.html">על התחרות</a>
+            <a class="btn btn--ghost btn--sm" href="../classic/jobs.html">פרסים והצעות עבודה</a>
+            <a class="btn btn--ghost btn--sm" href="../classic/archive.html">ארכיון השאלונים</a>
+          </div>
+        </div>
+        <div class="panel" data-reveal style="--d:80ms">
+          <div class="panel__bar"><span class="dot dot--b"></span><span class="spacer">classic · structure</span></div>
+          <div style="padding:6px 18px 18px">
+            <div class="kv__row"><span>שלב א: מיון</span><b>שאלון</b></div>
+            <div class="kv__row"><span>שלב ב: תחרות פתוחה</span><b>שאלון מתקדם</b></div>
+            <div class="kv__row"><span>גיל</span><b>עד 18</b></div>
+            <div class="kv__row"><span>מסגרת</span><b>אישית</b></div>
+            <div class="kv__row"><span>פרסים</span><b>הצעות עבודה</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid--3" style="margin-top:30px">
+        <article class="card" data-reveal>
+          <div class="card__ico">links</div>
+          <h3>קישורים מומלצים</h3>
+          <p>אלף אפס, האולימפיאדה למדעי המחשב, זוטופדיה, מגשימים, Ponder This של IBM, לא מדויק ועוד.</p>
+          <div class="card__foot"><a class="link link--mono" href="../classic/links.html">לעמוד הקישורים</a></div>
+        </article>
+        <article class="card" data-reveal style="--d:80ms">
+          <div class="card__ico">winners</div>
+          <h3>הזוכים מכל הזמנים</h3>
+          <p>עשרת הזוכים בכל שנה, מ-2000 ועד היום, כולל השנים הראשונות שבהן תועדו רק שלושת המקומות הראשונים.</p>
+          <div class="card__foot"><a class="link link--mono" href="../classic/winners.html">לרשימת הזוכים</a></div>
+        </article>
+        <article class="card" data-reveal style="--d:160ms">
+          <div class="card__ico">thanks</div>
+          <h3>ספונסרים ותודות</h3>
+          <p>הרשימה חלקית, כי תמכו בנו רבים מכדי להכניס את כולם. את המרכזיים והמשמעותיים הבאנו כאן.</p>
+          <div class="card__foot"><a class="link link--mono" href="../classic/sponsors.html">לעמוד התודות</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="cta-band" data-reveal>
+        <div class="cta-band__in">
+          <p class="eyebrow">contact</p>
+          <h2 class="h2">שאלות, הצעות, או סתם להצטרף</h2>
+          <p class="lead">לכל שאלה על התחרות: support@codeguru.co.il. על התחרות עצמה אפשר גם לשאול בפורום, ושם גם מתפרסמות הודעות חדשות.</p>
+          <div class="hero__cta">
+            <a class="btn" href="mailto:support@codeguru.co.il">כתבו לנו <span class="btn__arrow">→</span></a>
+            <a class="btn btn--ghost" href="https://forum.codeguru.co.il/" rel="noopener">לפורום</a>
+            <a class="btn btn--ghost" href="../learn/">למסלול הלימוד</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <a class="brand" href="../"><img src="../assets/logo-codeguru.png" alt="" width="34" height="53"><span class="brand__txt"><b>קודגורו</b><span>codeguru</span></span></a>
+        <p class="small" style="margin-top:16px;max-width:34ch">תחרויות תכנות לנוער בישראל מאז 2000.</p>
+        <p class="small" style="margin-top:14px"><a class="link link--mono" href="mailto:support@codeguru.co.il">support@codeguru.co.il</a></p>
+      </div>
+      <div>
+        <h4>אקסטרים</h4>
+        <ul>
+          <li><a href="../Xtreme/tech.htm">המדריך</a></li>
+          <li><a href="../Xtreme/takanon.html">תקנון</a></li>
+          <li><a href="../Xtreme/winners.htm">זוכים</a></li>
+          <li><a href="../Xtreme/archive.htm">ארכיון</a></li>
+          <li><a href="../Xtreme/photos/index.htm">תמונות</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>קודגורו</h4>
+        <ul>
+          <li><a href="../classic/info.html">על התחרות</a></li>
+          <li><a href="../classic/jobs.html">פרסים</a></li>
+          <li><a href="../classic/archive.html">ארכיון</a></li>
+          <li><a href="../classic/winners.html">זוכים</a></li>
+          <li><a href="../classic/links.html">קישורים</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>עוד</h4>
+        <ul>
+          <li><a href="../learn/">מסלול הלימוד</a></li>
+          <li><a href="https://cgx.codeguru.co.il/" rel="noopener">אתר ההגשות</a></li>
+          <li><a href="https://github.com/codeguru-il" rel="noopener">GitHub</a></li>
+          <li><a href="../classic/sponsors.html">תודות</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <span>© <span data-year>2026</span> קודגורו · codeguru.co.il</span>
+      <span class="mono"><a href="../">home</a> · <a href="../learn/">learn</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
