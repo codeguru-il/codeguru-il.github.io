@@ -37,6 +37,15 @@
   .cta-band__in { display: grid; gap: 18px; max-width: 620px; }
   .poster-thumb { width: 100%; border-radius: 12px; border: 1px solid var(--line-2); transform: rotate(-1.6deg); transition: transform .5s var(--ease); }
   .poster-thumb:hover { transform: rotate(0) scale(1.02); }
+  .rules { display: grid; }
+  .rule-row { display: grid; grid-template-columns: 74px minmax(0,1fr) 88px; gap: clamp(14px,3vw,32px); align-items: start; padding-block: clamp(20px,3vw,32px); border-top: 1px solid var(--line); transition: background .3s; }
+  .rule-row:last-child { border-bottom: 1px solid var(--line); }
+  .rule-row:hover { background: rgba(255,255,255,.02); }
+  .rule-row__n { font-family: var(--mono); font-size: 12px; color: var(--red); letter-spacing: .12em; padding-top: 6px; }
+  .rule-row h3 { font-size: clamp(1.3rem, 2.4vw, 1.85rem); font-weight: 800; letter-spacing: -.01em; }
+  .rule-row p { margin-top: 8px; font-size: 15.5px; color: var(--dim); max-width: 62ch; line-height: 1.7; }
+  .rule-row__k { font-family: var(--mono); font-size: clamp(1rem,1.6vw,1.3rem); color: var(--ink); text-align: end; opacity: .5; }
+  @media (max-width: 700px) { .rule-row { grid-template-columns: 44px minmax(0,1fr); } .rule-row__k { display: none; } }
   .units { display: flex; flex-wrap: wrap; gap: 8px; }
   .unit-chip { font-family: var(--mono); font-size: 12px; border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 12px; color: var(--ink-2); }
   .unit-chip b { color: var(--green); font-weight: 400; }
@@ -193,21 +202,30 @@
           הרעיון לא השתנה: כל התוכניות חולקות זיכרון אחד, והפגיעה היחידה האפשרית היא בקוד של היריב.
         </p>
       </div>
-      <div class="grid grid--3" style="margin-top:36px">
-        <article class="card" data-reveal>
-          <div class="card__ico">01 / arena</div>
-          <h3>הזירה</h3>
-          <p>64 קילו-בייט של זיכרון רציף, מיוצגים כמסך של 256 על 256 בתים. כל שורד נטען לכתובת אקראית, במרחק של לפחות 1024 בתים מכל שורד אחר. כל הזיכרון מאותחל לפקודה לא חוקית, כך שכל שורד שנדרס מת.</p>
+      <div class="rules" style="margin-top:30px">
+        <article class="rule-row" data-reveal>
+          <span class="rule-row__n">01</span>
+          <div>
+            <h3>הזירה</h3>
+            <p>64 קילו-בייט של זיכרון רציף, מסך של 256 על 256 בתים. כל שורד נטען לכתובת אקראית, במרחק של לפחות 1024 בתים מכל שורד אחר. כל הזיכרון מאותחל לפקודה לא חוקית, ולכן כל שורד שנדרס מת.</p>
+          </div>
+          <span class="rule-row__k">64KB</span>
         </article>
-        <article class="card" data-reveal style="--d:80ms">
-          <div class="card__ico">02 / survivor</div>
-          <h3>השורד</h3>
-          <p>תוכנית אסמבלי 8086 בקובץ COM של עד 512 בתים. אין קבצים, אין מערכת הפעלה, אין קלט. יש רק אוגרים, מחסנית אישית של 2048 בתים, וקוד שממשיך לרוץ.</p>
+        <article class="rule-row" data-reveal>
+          <span class="rule-row__n">02</span>
+          <div>
+            <h3>השורד</h3>
+            <p>תוכנית אסמבלי 8086 בקובץ COM של עד 512 בתים. אין קבצים, אין מערכת הפעלה, אין קלט. יש אוגרים, מחסנית אישית של 2048 בתים, וקוד שממשיך לרוץ.</p>
+          </div>
+          <span class="rule-row__k">512B</span>
         </article>
-        <article class="card" data-reveal style="--d:160ms">
-          <div class="card__ico">03 / cycle</div>
-          <h3>הסיבוב</h3>
-          <p>המנוע מריץ פקודה אחת מכל שורד בתורו, בסדר אקראי שנקבע בתחילת הקרב. מי שמריץ פקודה לא חוקית, ניגש לזיכרון מחוץ לתחומו או נדרס, מודח. הקרב נגמר כשנשאר אחד, או אחרי 200,000 סיבובים.</p>
+        <article class="rule-row" data-reveal>
+          <span class="rule-row__n">03</span>
+          <div>
+            <h3>הסיבוב</h3>
+            <p>המנוע מריץ פקודה אחת מכל שורד בתורו, בסדר אקראי שנקבע בתחילת הקרב. מי שמריץ פקודה לא חוקית, נוגע בזיכרון מחוץ לתחומו או נדרס, מודח. הקרב נגמר כשנשאר אחד, או אחרי 200,000 סיבובים.</p>
+          </div>
+          <span class="rule-row__k">200K</span>
         </article>
       </div>
       <p class="note" style="margin-top:22px" data-reveal>
