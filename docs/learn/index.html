@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>מסלול הלמידה — קודגורו אקסטרים</title>
+    <meta name="description" content="מסלול לימוד קצר ומעשי לאקסטרים: הזירה, אסמבלי 8086, המפציץ, התותח, שכפול והגשה. עם תרגול ומעקב התקדמות.">
+    <meta name="theme-color" content="#f6f1e6">
+    <link rel="icon" href="../favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Heebo:wght@300;400;500;700;800&family=Space+Mono:wght@400;700&display=swap">
+    <link rel="stylesheet" href="../assets/brand.css">
+    <link rel="stylesheet" href="learn.css">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<header class="site-header learn-header">
+    <div class="wrap">
+        <a class="brand" href="../">
+            <svg class="brand__sphere" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="26" r="18" fill="#f6f1e6" stroke="#10142a" stroke-width="1.6"/>
+                <path d="M14 26a18 18 0 0 1 36 0" fill="none" stroke="#b3181f" stroke-width="1.6"/>
+                <path d="M32 44c3.4 0 6.2 2.8 6.2 6.2 0 2-.9 3.8-2.4 5l5.2 8.8h-4.9l-4.1-7-4.1 7h-4.9l5.2-8.8a6.2 6.2 0 0 1-2.4-5C25.8 46.8 28.6 44 32 44Z" fill="#10142a"/>
+            </svg>
+            <span>Code<em>Guru</em> Xtreme</span>
+        </a>
+        <nav class="nav" aria-label="ניווט">
+            <a href="../">לדף הבית</a>
+            <a href="../Xtreme/">התחרות</a>
+            <a href="index.html" aria-current="page">לימוד</a>
+            <a href="../Xtreme/tutorial/index.htm">המדריך הרשמי</a>
+            <a class="btn btn--sm" href="https://cgx.codeguru.co.il/">לאתר ההגשות</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="learn-hero">
+        <div class="wrap learn-hero__grid">
+            <div>
+                <span class="eyebrow">מסלול לימוד · 8 שיעורים</span>
+                <h1>לומדים אקסטרים,<br>שיעור אחר שיעור</h1>
+                <p class="lede">
+                    המסלול הזה בנוי על החוברת הרשמית של קודגורו אקסטרים ועל דפי התחרות.
+                    כל שיעור קצר, עם קוד אמיתי ומבחן של שלוש שאלות בסוף.
+                </p>
+                <div class="hero__actions">
+                    <a class="btn" id="continue-btn" href="lesson.html?id=about">מתחילים מהשיעור הראשון</a>
+                    <a class="btn btn--ghost" href="../Xtreme/tutorial/cgxg.pdf" target="_blank" rel="noopener">החוברת המלאה (PDF)</a>
+                </div>
+            </div>
+            <div>
+                <div class="ring" id="ring" style="--p: 0">
+                    <div class="ring__inner">
+                        <span class="ring__value" id="ring-value">0%</span>
+                        <span class="ring__label">הושלמו</span>
+                    </div>
+                </div>
+                <div style="text-align:center">
+                    <span class="xp">XP <b id="xp-value">0</b></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section--tight">
+        <div class="wrap">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">המסלול</span>
+                    <h2>מה לומדים כאן</h2>
+                </div>
+                <p class="mono" id="path-summary" style="margin:0"></p>
+            </div>
+            <div class="path" id="path"></div>
+        </div>
+    </section>
+
+    <section class="section section--tight">
+        <div class="wrap">
+            <div class="cards">
+                <div class="card" data-reveal>
+                    <span class="card__tag">איך לומדים</span>
+                    <h3>קוראים, מריצים, עונים</h3>
+                    <p>
+                        כל שיעור מסתיים במבחן קצר. תשובה נכונה מזכה בנקודות, ותשובה שגויה מסבירה למה —
+                        כך לומדים מהטעות במקום לחזור עליה בזירה.
+                    </p>
+                </div>
+                <div class="card" data-reveal="80">
+                    <span class="card__tag">התקדמות</span>
+                    <h3>נשמר במחשב שלכם</h3>
+                    <p>
+                        ההתקדמות נשמרת בדפדפן (localStorage) ואינה נשלחת לשום מקום. אותו מחשב — אותה התקדמות.
+                    </p>
+                </div>
+                <div class="card" data-reveal="160">
+                    <span class="card__tag">חומר רקע</span>
+                    <h3>החוברת הרשמית</h3>
+                    <p>
+                        כל שיעור מקשר לפרק המתאים בחוברת "קודגורו אקסטרים או שפת סף כמשחק" —
+                        כדי שאפשר תמיד לחזור למקור.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap site-footer__inner">
+        <div>
+            <a class="brand" href="../"><span>Code<em>Guru</em></span></a>
+            <p style="margin:0.6rem 0 0"><small>עמותת קודגורו · מסלול לימוד אקסטרים</small></p>
+        </div>
+        <nav aria-label="ניווט תחתון">
+            <a href="../Xtreme/">אקסטרים</a>
+            <a href="../Xtreme/takanon.html">תקנון</a>
+            <a href="../classic/archive.html">ארכיון</a>
+            <a href="mailto:support@codeguru.co.il?subject=CodeGuru%20Xtreme%20learning">צור קשר</a>
+        </nav>
+    </div>
+</footer>
+
+<script src="course.js"></script>
+<script src="learn.js"></script>
+</body>
+</html>
