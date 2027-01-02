@@ -52,6 +52,10 @@
       });
     }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
     revealables.forEach(function (el) { io.observe(el); });
+    // fail-safe: never leave content hidden if the observer does not fire
+    setTimeout(function () {
+      document.querySelectorAll("[data-reveal]:not(.in)").forEach(function (el) { el.classList.add("in"); });
+    }, 2500);
   }
 
   /* ---------- count-up stats ---------- */
