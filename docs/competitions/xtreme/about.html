@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>על התחרות · קודגורו</title>
+<meta name="description" content="השורד הדיגיטלי: מה קורה בזירה, ואיך זה עובד">
+<meta name="theme-color" content="#06060a">
+<link rel="icon" href="../../assets/favicon-256.png" type="image/png">
+<link rel="stylesheet" href="../../assets/brand.css">
+<style>
+  .legacy { max-width: 78ch; }
+  .legacy h1 { font-size: clamp(1.25rem,2.2vw,1.6rem); font-weight:800; margin: 34px 0 10px; letter-spacing:-.01em; }
+  .legacy h1:first-child { margin-top: 0; }
+  .legacy h2, .legacy h3 { font-size: 1.1rem; font-weight: 700; margin: 26px 0 8px; }
+  .legacy p { color: var(--ink-2); font-size: 16px; line-height: 1.75; margin: 10px 0; }
+  .legacy a { color: #fff; border-bottom: 1px solid var(--line-2); }
+  .legacy a:hover { border-color: var(--red); }
+  .legacy ul, .legacy ol { margin: 10px 0; padding-inline-start: 22px; list-style: disc; }
+  .legacy li { color: var(--ink-2); font-size: 16px; line-height: 1.7; margin: 4px 0; }
+  .legacy img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); margin: 12px 0; }
+  .legacy table { border-collapse: collapse; font-size: 14.5px; margin: 14px 0; min-width: 100%; }
+  .legacy td, .legacy th { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: start; }
+  .legacy .table-scroll { overflow-x: auto; }
+  .legacy center, .legacy font { all: unset; }
+  .legacy span[style] { all: unset; }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="../../" aria-label="קודגורו, לדף הבית">
+      <img src="../../assets/logo-codeguru.png" alt="" width="34" height="53">
+      <span class="brand__txt"><b>קודגורו</b><span>competitions</span></span>
+    </a>
+    <nav class="nav__links" aria-label="ניווט ראשי">
+      <a href="../">התחרויות</a>
+      <a href="../#xtreme">אקסטרים</a>
+      <a href="../#guide">המדריך</a>
+      <a href="../#rules">החוקים</a>
+      <a href="../#classic">קלאסי</a>
+      <a href="../../learn/">לומדים</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--sm" href="https://cgx.codeguru.co.il/">לאתר ההגשות <span class="btn__arrow">→</span></a>
+      <button class="nav__burger" aria-label="פתיחת תפריט" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+<main class="wrap" style="padding-top:clamp(92px,11vw,132px);padding-bottom:clamp(48px,7vw,90px)">
+  <p class="eyebrow">xtreme · about</p>
+  <h1 class="h1" style="font-size:clamp(1.9rem,4.2vw,3.2rem);margin-top:14px">על התחרות</h1>
+  <p class="lead" style="margin-top:14px">השורד הדיגיטלי: מה קורה בזירה, ואיך זה עובד</p>
+  <div class="tags" style="margin-top:22px"><a class="tag tag--red" href="about.html">על התחרות</a><a class="tag" href="tech1.html">התקנת מנוע המשחק</a><a class="tag" href="tech2.html">בניית השורדים והרצתם</a><a class="tag" href="tech3.html">כתיבת שורד</a><a class="tag" href="tech4.html">טכניקות מתקדמות</a><a class="tag" href="takanon.html">תקנון התחרות</a><a class="tag" href="archive.html">ארכיון התחרויות</a><a class="tag" href="winners.html">הזוכים</a><a class="tag" href="media.html">בתקשורת</a></div>
+  <hr class="rule" style="margin-block:clamp(24px,4vw,40px)">
+  <article class="legacy">
+    <h1 class="bodtite">על התחרות</h1>
+
+
+<p> תחרות "השורד הדיגיטאלי" היא משחק המתרחש בזירה וירטואלית בין מספר תכניות. כל תכנית מייצגת מתחרה. התכניות נכתבות בשפת אסמבלי 8086 סטנדרטי, נטענות כולן למרחב זכרון משותף ("הזירה"), ומורצות במקביל ע"י מנוע המשחק. מטרת כל מתחרה היא להפטר מהמתחרים היריבים. התכנית המנצחת היא זאת ששורדת אחרונה בזירה. הפגיעה בתכנית מתחרה נעשית ע"י פגיעה בקוד אותו התכנית מריצה.</p> 
+
+<p>מהלך ההתמודדות פשוט למדי: זירת המשחק היא מקטע זיכרון רציף בגודל 64 קילובייט, אליו נטענות התכניות המתחרות (למיקומים אקראיים). ההתמודדות מתנהלת בסיבובים, כאשר בכל סיבוב המנוע מריץ את שורת הקוד הבאה בתור של כל מתחרה. מתחרה מוכרז כמפסיד אם ביצע בתורו פקודת מכונה לא חוקית, למשל כתוצאה מכך שהקוד שלו נפגע ע"י תכנית יריבה. המנוע ממשיך להריץ את התכניות ששרדו עד להשארותו של יריב בודד בזירה – המנצח.</p> 
+
+<p>קונספט התחרות מבוסס על משחק פופולרי בשם <a href="http://en.wikipedia.org/wiki/Core_War">COREWARS</a>, שתחילתו במאמר אקדמי שפורסם בשנת 1984 ע"י <a href="http://en.wikipedia.org/wiki/Alexander_Dewdney">א.ק. דיודני</a>. יחד עם זאת, חוקי התחרות ומנוע המשחק שונים מהותית מאלה המתוארים במאמר.</p>
+
+<h1 class="bodtite"> איך משתתפים?</h1>
+<p> כל שעליכם לעשות הוא להוריד את מנוע המשחק, לכתוב את השורד שלכם, ו"לאמן" אותו לקראת התחרות. לצורך כך תוכלו להעזר בשורדי הדוגמה המגיעים עם מנוע המשחק. </p>
+<p> במקביל, כדאי לעקוב אחר הודעות חדשות באתר <a href="https://forum.codeguru.co.il/wp/?forum=%D7%90%D7%A7%D7%A1%D7%98%D7%A8%D7%99%D7%9D">ובפורום.</a>
+
+<p>
+
+התחרות פתוחה לבודדים ולקבוצות כאחד, אך מומלץ מאוד להרשם דווקא כצוות - לצוותים גדולים יותר יהיה יתרון משמעותי בעת התחרות! מי שלא הצליח לארגן צוות לא צריך להתייאש... אנחנו נעזור לו לארגן צוות, קרוב למקום מגוריו. </p>
+
+<p>לכל שאלה נוספת, שלחו מייל ל- <a href="mailto:support@codeguru.co.il">support@codeguru.co.il</a></p>
+
+<h1 class="bodtite">תומכים</h1>
+<p>
+תחרות קודגורו נערכת בחסות תעשיה (סיטי, שארפיז); אקדמיה (המרכז הבינתחומי הרצליה); גורמים ממלכתיים (אגף התקשוב בצה"ל, יחידת אופק בחה"א); ועמותות (עמותת בוגרי 8200).
+</p>
+
+<div class="table-scroll"><table>
+    <tr>
+        
+        <td align="center">
+            <a href="https://www.facebook.com/MatzovAlumni/"><img style="border:0;" alt='Matzov' src="../../Xtreme/sponsors_pics/Matzov40.png" /></a>
+        </td>
+        <td rowspan="1" align="center">
+
+            <a href="https://www.runi.ac.il/schools/computer-science"><img style="border:0;" alt='בית ספר אפי ארזי למדעי המחשב, אוניברסיטת רייכמן' src="../../Xtreme/sponsors_pics/runi.png" /></a>
+        </td>
+
+    </tr>
+    <tr>
+        <td rowspan="1" align="center">
+            <a href="https://he.wikipedia.org/wiki/%D7%99%D7%97%D7%99%D7%93%D7%AA_%D7%90%D7%95%D7%A4%D7%A7"><img style="border:0;" alt='יחידת אופק' src="../../Xtreme/sponsors_pics/ofek_logo.gif" /></a>
+
+        </td>
+        <td align="center">
+            <a href="http://dover.idf.il/IDF/units/branches/tikshuv/default.htm"><img alt='אגף התקשוב' style="border:0; width:85px; height: 85px" src="../../Xtreme/sponsors_pics/tikshuv.jpg" style="width: 70px; height: 70px" /></a>
+            <br />
+            <center>אגף התקשוב</center>
+        </td>
+	
+    </tr>
+    
+</table></div>
+
+
+<p>עיצוב ופיתוח אתר: 
+<a href="mailto:maya@codeguru.co.il">מאיה מרום.</a>
+</p>
+</div>
+
+
+
+<div class="sidebar">
+<center>
+<img src="../../Xtreme/bug2.jpg" width="200" height="111"></center>
+<h1 class="sidetite">שורדי האקסטרים</h1>
+<p class="sidebartext">
+רוצים לראות איך בונים שורד משלכם?
+<a href="../../Xtreme/tech.htm">לחצו כאן</a>
+ למדריך המקיף. טיפ קטן: העיפו מבט 
+<a href="https://github.com/codeguru-il/corewars8086-survivors" style="text-decoration: none;">בשורדים של התחרות הקודמת</a>
+ לרעיונות מעניינים לאסטרטגיה.
+</span>
+</div>
+
+
+</div>
+  </article>
+  <div class="hero__cta" style="margin-top:40px">
+    <a class="btn btn--ghost btn--sm" href="../">חזרה לעמוד התחרויות</a>
+    <a class="btn btn--ghost btn--sm" href="../../learn/">מסלול הלימוד</a>
+    <a class="btn btn--ghost btn--sm" href="../../Xtreme/about.htm">העמוד המקורי</a>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© <span data-year>2026</span> קודגורו</span>
+      <span class="mono"><a href="../../">home</a> · <a href="../">competitions</a> · <a href="../../learn/">learn</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

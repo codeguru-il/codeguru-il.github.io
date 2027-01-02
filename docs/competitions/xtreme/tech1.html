@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>התקנת מנוע המשחק · קודגורו</title>
+<meta name="description" content="השלב הראשון: Java, המנוע, והרצה ראשונה">
+<meta name="theme-color" content="#06060a">
+<link rel="icon" href="../../assets/favicon-256.png" type="image/png">
+<link rel="stylesheet" href="../../assets/brand.css">
+<style>
+  .legacy { max-width: 78ch; }
+  .legacy h1 { font-size: clamp(1.25rem,2.2vw,1.6rem); font-weight:800; margin: 34px 0 10px; letter-spacing:-.01em; }
+  .legacy h1:first-child { margin-top: 0; }
+  .legacy h2, .legacy h3 { font-size: 1.1rem; font-weight: 700; margin: 26px 0 8px; }
+  .legacy p { color: var(--ink-2); font-size: 16px; line-height: 1.75; margin: 10px 0; }
+  .legacy a { color: #fff; border-bottom: 1px solid var(--line-2); }
+  .legacy a:hover { border-color: var(--red); }
+  .legacy ul, .legacy ol { margin: 10px 0; padding-inline-start: 22px; list-style: disc; }
+  .legacy li { color: var(--ink-2); font-size: 16px; line-height: 1.7; margin: 4px 0; }
+  .legacy img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); margin: 12px 0; }
+  .legacy table { border-collapse: collapse; font-size: 14.5px; margin: 14px 0; min-width: 100%; }
+  .legacy td, .legacy th { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: start; }
+  .legacy .table-scroll { overflow-x: auto; }
+  .legacy center, .legacy font { all: unset; }
+  .legacy span[style] { all: unset; }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="../../" aria-label="קודגורו, לדף הבית">
+      <img src="../../assets/logo-codeguru.png" alt="" width="34" height="53">
+      <span class="brand__txt"><b>קודגורו</b><span>competitions</span></span>
+    </a>
+    <nav class="nav__links" aria-label="ניווט ראשי">
+      <a href="../">התחרויות</a>
+      <a href="../#xtreme">אקסטרים</a>
+      <a href="../#guide">המדריך</a>
+      <a href="../#rules">החוקים</a>
+      <a href="../#classic">קלאסי</a>
+      <a href="../../learn/">לומדים</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--sm" href="https://cgx.codeguru.co.il/">לאתר ההגשות <span class="btn__arrow">→</span></a>
+      <button class="nav__burger" aria-label="פתיחת תפריט" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+<main class="wrap" style="padding-top:clamp(92px,11vw,132px);padding-bottom:clamp(48px,7vw,90px)">
+  <p class="eyebrow">xtreme · tech1</p>
+  <h1 class="h1" style="font-size:clamp(1.9rem,4.2vw,3.2rem);margin-top:14px">התקנת מנוע המשחק</h1>
+  <p class="lead" style="margin-top:14px">השלב הראשון: Java, המנוע, והרצה ראשונה</p>
+  <div class="tags" style="margin-top:22px"><a class="tag" href="about.html">על התחרות</a><a class="tag tag--red" href="tech1.html">התקנת מנוע המשחק</a><a class="tag" href="tech2.html">בניית השורדים והרצתם</a><a class="tag" href="tech3.html">כתיבת שורד</a><a class="tag" href="tech4.html">טכניקות מתקדמות</a><a class="tag" href="takanon.html">תקנון התחרות</a><a class="tag" href="archive.html">ארכיון התחרויות</a><a class="tag" href="winners.html">הזוכים</a><a class="tag" href="media.html">בתקשורת</a></div>
+  <hr class="rule" style="margin-block:clamp(24px,4vw,40px)">
+  <article class="legacy">
+    <h1 class="bodtite">התקנת Java</h1>
+<p>מנוע המשחק נכתב בשפת <a href="http://en.wikipedia.org/wiki/Java_programming_language">Java</a> (גירסה 7), ולכן יש להתקין תחילה תמיכה בטכנולוגיה זו.</p>
+<p>
+
+כדי לעשות זאת, גשו <a href="http://www.java.com/en/download/index.jsp" target="_blank">לאתר ההתקנה</a> של חברת SUN, ולחצו על Download Now (או Manual Download). לאחר מכן, עקבו אחר ההוראות באתר עד להורדת קובץ ההתקנה למחשב, וסיום התקנת התוכנה.</p>
+<p>כעת, מחשבכם מסוגל להריץ תוכניות Java.</p>
+
+<h1 class="bodtite">התקנת מנוע המשחק</h1>
+<p>בשלב זה, תוכלו להוריד את 
+
+<a href="https://github.com/codeguru-il/corewars8086/releases/tag/corewars8086-4.0.2">קובץ התקנת המשחק</a>.
+חבילת ההתקנה שהורדתם כוללת מספר קבצים: מנוע המשחק, קובץ batch שיאפשר לכם להריץ אותו בקלות בסביבת windows ומספר שורדים לדוגמא. מומלץ לשמור את כל קבצי המשחק בתיקיה אחת, המיועדת להם בלבד.</p>
+
+<p>כדי להפעיל את המשחק, יש לגשת לספריה שיצרתם, ולהריץ את הקובץ cgx.bat.
+מנוע המשחק יטען אוטומטית את כל השורדים הנמצאים תחת התיקיה survivors.</p>
+
+<p>כבר בשלב זה, תוכלו לצפות בהתמודדות אמיתית בין שורדי הדוגמא המצורפים למנוע.
+הנה דוגמא למשחק פשוט (לחצו על התמונה כדי להגדיל לגודל מלא):</p>
+
+<p><a href="../../Xtreme/screenshot.jpg" border="0" target="_blank"><img src="../../Xtreme/screenshot-thumb.jpg" width="87" height="92" style="float:right;"></a>
+<strong>מימין:</strong>
+ רשימת השורדים (לכל שורד צבע משלו).<br>
+<strong>משמאל:</strong>
+ זירת המשחק (מרחב הזכרון שהוקצה).<br>
+כל ריבוע מייצג תא בזכרון, ונצבע בצבע של השורד האחרון שכתב אליו.<br>
+<strong>למטה:</strong>
+ עדכונים מזירת המשחק על התקדמותו.</p>
+
+<p>
+מנוע המשחק עצמו הוא פרויקט קוד פתוח בשם <a href="http://github.com/codeguru-il/corewars8086">corewars8086</a>, שפותח במיוחד עבור התחרות. המשמעות היא שביכולתכם להוריד את <a href="https://github.com/codeguru-il/corewars8086/releases">קוד המקור של המנוע</a> (כאמור, ב-Java), ולעשות בו כרצונכם.
+</p>
+
+<p>השלב הבא - <a href=tech2.htm>בניית השורדים הנוספים והרצתם</a>!</p>
+
+<ul style="width:330px;"></ul>
+
+</div>
+
+<div class="sidebar">
+<center>
+<img src="../../Xtreme/bug2.jpg" width="200" height="111"></center>
+
+
+<h1 class="sidetite">שורדי האקסטרים</h1>
+<p class="sidebartext">
+ העיפו מבט 
+<a href="https://github.com/codeguru-il/corewars8086-survivors" style="text-decoration: none;">בשורדים של התחרות הקודמת</a>
+ לרעיונות מעניינים לאסטרטגיה.
+</span>
+</div>
+
+
+</div>
+
+
+
+</div>
+  </article>
+  <div class="hero__cta" style="margin-top:40px">
+    <a class="btn btn--ghost btn--sm" href="../">חזרה לעמוד התחרויות</a>
+    <a class="btn btn--ghost btn--sm" href="../../learn/">מסלול הלימוד</a>
+    <a class="btn btn--ghost btn--sm" href="../../Xtreme/tech1.htm">העמוד המקורי</a>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© <span data-year>2026</span> קודגורו</span>
+      <span class="mono"><a href="../../">home</a> · <a href="../">competitions</a> · <a href="../../learn/">learn</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
